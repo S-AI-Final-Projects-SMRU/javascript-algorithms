@@ -2,9 +2,12 @@ import graphBridges from '../bridges/graphBridges';
 
 /**
  * Fleury's algorithm of finding Eulerian Path (visit all graph edges exactly once).
+ * Deletes every traversed edge from the input graph in place while keeping its vertices.
  *
- * @param {Graph} graph
- * @return {GraphVertex[]}
+ * @param {Graph} graph - Undirected graph to traverse.
+ * @return {GraphVertex[]} Array of GraphVertex objects in path order.
+ * @throws {Error} Throws 'Eulerian path must contain two odd-ranked vertices' when the graph
+ *   does not have 0 or 2 odd-degree vertices.
  */
 export default function eulerianPath(graph) {
   const eulerianPathVertices = [];

@@ -1,0 +1,461 @@
+{
+  "target": "src/algorithms/graph/eulerian-path/eulerianPath.js",
+  "function": "eulerianPath",
+  "signature_line": 9,
+  "versions": {
+    "node": "v26.9.0",
+    "npm": "11.19.1",
+    "jest": "30.1.3",
+    "eslint": "v8.57.1",
+    "python3": "Python 3.14.7",
+    "git_head": "c12bda7"
+  },
+  "all_passed": true,
+  "fixture_checks": [
+    {
+      "id": "smallest_valid",
+      "category": "smallest supported input",
+      "description": "Smallest valid non-empty Eulerian path: 2 vertices (A, B) and 1 edge (A_B).",
+      "inputs": {
+        "vertices": [
+          "A",
+          "B"
+        ],
+        "edges": [
+          [
+            "A",
+            "B"
+          ]
+        ]
+      },
+      "preconditions": [
+        {
+          "rule": "graph.getAllEdges() collects initial unvisited edge A_B",
+          "source_line": "src/algorithms/graph/eulerian-path/eulerianPath.js:20-22"
+        },
+        {
+          "rule": "graph.getAllVertices() and vertex.getDegree() % 2 classify A (deg 1) and B (deg 1) into oddRankVertices",
+          "source_line": "src/algorithms/graph/eulerian-path/eulerianPath.js:26-28"
+        },
+        {
+          "rule": "oddRankVertices has length 2 so isCircuit is false and the precondition check passes without throwing",
+          "source_line": "src/algorithms/graph/eulerian-path/eulerianPath.js:38-42"
+        },
+        {
+          "rule": "startVertex is selected as the first key in oddRankVertices ('A')",
+          "source_line": "src/algorithms/graph/eulerian-path/eulerianPath.js:54-55"
+        },
+        {
+          "rule": "Single incident edge is selected without bridge filtering when currentEdges.length === 1",
+          "source_line": "src/algorithms/graph/eulerian-path/eulerianPath.js:73-75"
+        },
+        {
+          "rule": "Traversed edge is deleted in-place from graph via graph.deleteEdge(edgeToDelete)",
+          "source_line": "src/algorithms/graph/eulerian-path/eulerianPath.js:97"
+        }
+      ],
+      "expected_return": {
+        "threw": false,
+        "error": null,
+        "vertex_keys": [
+          "A",
+          "B"
+        ]
+      },
+      "actual_return": {
+        "threw": false,
+        "error": null,
+        "vertex_keys": [
+          "A",
+          "B"
+        ]
+      },
+      "return_match": true,
+      "expected_mutation": {
+        "edges_after": [],
+        "vertices_after": [
+          "A",
+          "B"
+        ],
+        "degrees_after": {
+          "A": 0,
+          "B": 0
+        }
+      },
+      "actual_mutation": {
+        "edges_after": [],
+        "vertices_after": [
+          "A",
+          "B"
+        ],
+        "degrees_after": {
+          "A": 0,
+          "B": 0
+        }
+      },
+      "mutation_match": true,
+      "passed": true
+    },
+    {
+      "id": "empty_graph_boundary",
+      "category": "domain boundary (empty graph)",
+      "description": "Empty graph with 0 vertices and 0 edges.",
+      "inputs": {
+        "vertices": [],
+        "edges": []
+      },
+      "preconditions": [
+        {
+          "rule": "graph.getAllEdges() returns empty array leaving notVisitedEdges empty",
+          "source_line": "src/algorithms/graph/eulerian-path/eulerianPath.js:19-22"
+        },
+        {
+          "rule": "oddRankVertices has length 0 so isCircuit is true and validation passes",
+          "source_line": "src/algorithms/graph/eulerian-path/eulerianPath.js:38-42"
+        },
+        {
+          "rule": "while loop terminates immediately when notVisitedEdges is empty and returns []",
+          "source_line": "src/algorithms/graph/eulerian-path/eulerianPath.js:60,100"
+        }
+      ],
+      "expected_return": {
+        "threw": false,
+        "error": null,
+        "vertex_keys": []
+      },
+      "actual_return": {
+        "threw": false,
+        "error": null,
+        "vertex_keys": []
+      },
+      "return_match": true,
+      "expected_mutation": {
+        "edges_after": [],
+        "vertices_after": [],
+        "degrees_after": {}
+      },
+      "actual_mutation": {
+        "edges_after": [],
+        "vertices_after": [],
+        "degrees_after": {}
+      },
+      "mutation_match": true,
+      "passed": true
+    },
+    {
+      "id": "ordinary_semi_eulerian_with_bridge",
+      "category": "ordinary input",
+      "description": "4-vertex semi-Eulerian graph with triangle A-B-C-A and bridge C-D.",
+      "inputs": {
+        "vertices": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "edges": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "B",
+            "C"
+          ],
+          [
+            "C",
+            "A"
+          ],
+          [
+            "C",
+            "D"
+          ]
+        ]
+      },
+      "preconditions": [
+        {
+          "rule": "vertex.getDegree() % 2 partitions A(2), B(2) as evenRankVertices and C(3), D(1) as oddRankVertices",
+          "source_line": "src/algorithms/graph/eulerian-path/eulerianPath.js:26-32"
+        },
+        {
+          "rule": "isCircuit is false and oddRankVertices length is 2",
+          "source_line": "src/algorithms/graph/eulerian-path/eulerianPath.js:38-42"
+        },
+        {
+          "rule": "startVertex picks first odd-ranked vertex ('C')",
+          "source_line": "src/algorithms/graph/eulerian-path/eulerianPath.js:54-55"
+        },
+        {
+          "rule": "graphBridges(graph) detects bridge C_D so currentEdges.filter excludes it while non-bridge edges exist",
+          "source_line": "src/algorithms/graph/eulerian-path/eulerianPath.js:67,78"
+        },
+        {
+          "rule": "All 4 traversed edges are deleted in-place from graph",
+          "source_line": "src/algorithms/graph/eulerian-path/eulerianPath.js:97"
+        }
+      ],
+      "expected_return": {
+        "threw": false,
+        "error": null,
+        "vertex_keys": [
+          "C",
+          "B",
+          "A",
+          "C",
+          "D"
+        ]
+      },
+      "actual_return": {
+        "threw": false,
+        "error": null,
+        "vertex_keys": [
+          "C",
+          "B",
+          "A",
+          "C",
+          "D"
+        ]
+      },
+      "return_match": true,
+      "expected_mutation": {
+        "edges_after": [],
+        "vertices_after": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "degrees_after": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0
+        }
+      },
+      "actual_mutation": {
+        "edges_after": [],
+        "vertices_after": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "degrees_after": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0
+        }
+      },
+      "mutation_match": true,
+      "passed": true
+    },
+    {
+      "id": "repeated_parallel_edges",
+      "category": "repeated-value / parallel-edge domain boundary",
+      "description": "2-vertex multigraph with parallel undirected edges A_B and B_A forming an Eulerian circuit.",
+      "inputs": {
+        "vertices": [
+          "A",
+          "B"
+        ],
+        "edges": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "B",
+            "A"
+          ]
+        ]
+      },
+      "preconditions": [
+        {
+          "rule": "Both vertices have degree 2 (even), placing both in evenRankVertices and leaving oddRankVertices empty",
+          "source_line": "src/algorithms/graph/eulerian-path/eulerianPath.js:26-32"
+        },
+        {
+          "rule": "isCircuit is true because oddRankVertices is empty",
+          "source_line": "src/algorithms/graph/eulerian-path/eulerianPath.js:38"
+        },
+        {
+          "rule": "startVertex picks first even-ranked vertex ('A')",
+          "source_line": "src/algorithms/graph/eulerian-path/eulerianPath.js:47-51"
+        },
+        {
+          "rule": "graphBridges(graph) marks A_B; filter(!bridges[edge.getKey()]) picks parallel edge B_A first, then sole remaining A_B",
+          "source_line": "src/algorithms/graph/eulerian-path/eulerianPath.js:67,73-78"
+        },
+        {
+          "rule": "Both parallel edges are deleted from graph via graph.deleteEdge",
+          "source_line": "src/algorithms/graph/eulerian-path/eulerianPath.js:97"
+        }
+      ],
+      "expected_return": {
+        "threw": false,
+        "error": null,
+        "vertex_keys": [
+          "A",
+          "B",
+          "A"
+        ]
+      },
+      "actual_return": {
+        "threw": false,
+        "error": null,
+        "vertex_keys": [
+          "A",
+          "B",
+          "A"
+        ]
+      },
+      "return_match": true,
+      "expected_mutation": {
+        "edges_after": [],
+        "vertices_after": [
+          "A",
+          "B"
+        ],
+        "degrees_after": {
+          "A": 0,
+          "B": 0
+        }
+      },
+      "actual_mutation": {
+        "edges_after": [],
+        "vertices_after": [
+          "A",
+          "B"
+        ],
+        "degrees_after": {
+          "A": 0,
+          "B": 0
+        }
+      },
+      "mutation_match": true,
+      "passed": true
+    },
+    {
+      "id": "invalid_odd_rank_count_boundary",
+      "category": "precondition error boundary",
+      "description": "5-vertex star graph (A connected to B, C, D, E) with 4 odd-degree vertices.",
+      "inputs": {
+        "vertices": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "edges": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "A",
+            "C"
+          ],
+          [
+            "A",
+            "D"
+          ],
+          [
+            "A",
+            "E"
+          ]
+        ]
+      },
+      "preconditions": [
+        {
+          "rule": "oddRankVertices contains 4 vertices (B, C, D, E) each with degree 1",
+          "source_line": "src/algorithms/graph/eulerian-path/eulerianPath.js:26-28"
+        },
+        {
+          "rule": "!isCircuit && Object.values(oddRankVertices).length !== 2 triggers Error throw before traversal loop",
+          "source_line": "src/algorithms/graph/eulerian-path/eulerianPath.js:40-41"
+        },
+        {
+          "rule": "graph.deleteEdge is never reached so input graph edges remain unmutated",
+          "source_line": "src/algorithms/graph/eulerian-path/eulerianPath.js:60,97"
+        }
+      ],
+      "expected_return": {
+        "threw": true,
+        "error": "Eulerian path must contain two odd-ranked vertices",
+        "vertex_keys": null
+      },
+      "actual_return": {
+        "threw": true,
+        "error": "Eulerian path must contain two odd-ranked vertices",
+        "vertex_keys": null
+      },
+      "return_match": true,
+      "expected_mutation": {
+        "edges_after": [
+          "A_B",
+          "A_C",
+          "A_D",
+          "A_E"
+        ],
+        "vertices_after": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "degrees_after": {
+          "A": 4,
+          "B": 1,
+          "C": 1,
+          "D": 1,
+          "E": 1
+        }
+      },
+      "actual_mutation": {
+        "edges_after": [
+          "A_B",
+          "A_C",
+          "A_D",
+          "A_E"
+        ],
+        "vertices_after": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "degrees_after": {
+          "A": 4,
+          "B": 1,
+          "C": 1,
+          "D": 1,
+          "E": 1
+        }
+      },
+      "mutation_match": true,
+      "passed": true
+    }
+  ],
+  "focused_jest": {
+    "command": "npx jest src/algorithms/graph/eulerian-path/__test__/eulerianPath.test.js --watchAll=false",
+    "returncode": 0,
+    "num_total_tests": 11,
+    "num_passed_tests": 11,
+    "num_failed_tests": 0
+  },
+  "native_tests": {
+    "command": "npm test -- --watchAll=false",
+    "returncode": 0,
+    "num_total_tests": 595,
+    "num_passed_tests": 595,
+    "num_failed_tests": 0
+  },
+  "lint": {
+    "command": "npm run lint",
+    "returncode": 0
+  }
+}
