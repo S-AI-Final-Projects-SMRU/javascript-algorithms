@@ -13,7 +13,7 @@
 - `jest`: `30.1.3`
 - `eslint`: `v8.57.1`
 - `python3`: `Python 3.14.7`
-- `git_head`: `85293e3`
+- `git_head`: `c12bda7`
 
 ## Fixture Checks (Return Values vs Observable Mutations)
 
