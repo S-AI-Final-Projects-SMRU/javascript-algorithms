@@ -1,0 +1,418 @@
+{
+  "target": "src/algorithms/string/hamming-distance/hammingDistance.js",
+  "function": "hammingDistance",
+  "signature_line": 15,
+  "versions": {
+    "node": "v26.9.0",
+    "npm": "11.19.1",
+    "jest": "30.1.3",
+    "eslint": "v8.57.1",
+    "python3": "Python 3.14.7",
+    "git_head": "c12bda7"
+  },
+  "all_passed": true,
+  "fixture_checks": [
+    {
+      "id": "smallest_empty_strings",
+      "category": "valid boundary (smallest supported domain)",
+      "description": "Empty strings ('', '') of equal length 0.",
+      "inputs": {
+        "a": "",
+        "b": ""
+      },
+      "preconditions": [
+        {
+          "rule": "a.length !== b.length evaluates 0 !== 0 (false), passing precondition check",
+          "source_line": "src/algorithms/string/hamming-distance/hammingDistance.js:16-18"
+        },
+        {
+          "rule": "for loop terminates immediately (0 < 0 is false) and returns 0",
+          "source_line": "src/algorithms/string/hamming-distance/hammingDistance.js:20-28"
+        }
+      ],
+      "expected_return": {
+        "threw": false,
+        "error": null,
+        "distance": 0
+      },
+      "actual_return": {
+        "threw": false,
+        "error": null,
+        "distance": 0
+      },
+      "return_match": true,
+      "expected_mutation": {
+        "a_after": "",
+        "b_after": ""
+      },
+      "actual_mutation": {
+        "a_after": "",
+        "b_after": ""
+      },
+      "mutation_match": true,
+      "passed": true
+    },
+    {
+      "id": "boundary_single_identical",
+      "category": "valid boundary (length 1, identical)",
+      "description": "Minimal non-empty identical strings ('a', 'a').",
+      "inputs": {
+        "a": "a",
+        "b": "a"
+      },
+      "preconditions": [
+        {
+          "rule": "a.length !== b.length evaluates 1 !== 1 (false)",
+          "source_line": "src/algorithms/string/hamming-distance/hammingDistance.js:16-18"
+        },
+        {
+          "rule": "a[0] !== b[0] ('a' !== 'a') is false so distance stays 0",
+          "source_line": "src/algorithms/string/hamming-distance/hammingDistance.js:22-28"
+        }
+      ],
+      "expected_return": {
+        "threw": false,
+        "error": null,
+        "distance": 0
+      },
+      "actual_return": {
+        "threw": false,
+        "error": null,
+        "distance": 0
+      },
+      "return_match": true,
+      "expected_mutation": {
+        "a_after": "a",
+        "b_after": "a"
+      },
+      "actual_mutation": {
+        "a_after": "a",
+        "b_after": "a"
+      },
+      "mutation_match": true,
+      "passed": true
+    },
+    {
+      "id": "boundary_single_differing",
+      "category": "valid boundary (length 1, differing)",
+      "description": "Minimal non-empty differing strings ('a', 'b'), upper distance bound for length 1.",
+      "inputs": {
+        "a": "a",
+        "b": "b"
+      },
+      "preconditions": [
+        {
+          "rule": "a.length !== b.length evaluates 1 !== 1 (false)",
+          "source_line": "src/algorithms/string/hamming-distance/hammingDistance.js:16-18"
+        },
+        {
+          "rule": "a[0] !== b[0] ('a' !== 'b') is true so distance increments to 1",
+          "source_line": "src/algorithms/string/hamming-distance/hammingDistance.js:22-28"
+        }
+      ],
+      "expected_return": {
+        "threw": false,
+        "error": null,
+        "distance": 1
+      },
+      "actual_return": {
+        "threw": false,
+        "error": null,
+        "distance": 1
+      },
+      "return_match": true,
+      "expected_mutation": {
+        "a_after": "a",
+        "b_after": "b"
+      },
+      "actual_mutation": {
+        "a_after": "a",
+        "b_after": "b"
+      },
+      "mutation_match": true,
+      "passed": true
+    },
+    {
+      "id": "identical_gagcct",
+      "category": "valid interior (identical strings)",
+      "description": "Identical 6-character strings ('GAGCCT', 'GAGCCT') returning 0.",
+      "inputs": {
+        "a": "GAGCCT",
+        "b": "GAGCCT"
+      },
+      "preconditions": [
+        {
+          "rule": "a.length !== b.length evaluates 6 !== 6 (false)",
+          "source_line": "src/algorithms/string/hamming-distance/hammingDistance.js:16-18"
+        },
+        {
+          "rule": "All 6 character positions satisfy a[i] === b[i], returning 0",
+          "source_line": "src/algorithms/string/hamming-distance/hammingDistance.js:22-28"
+        }
+      ],
+      "expected_return": {
+        "threw": false,
+        "error": null,
+        "distance": 0
+      },
+      "actual_return": {
+        "threw": false,
+        "error": null,
+        "distance": 0
+      },
+      "return_match": true,
+      "expected_mutation": {
+        "a_after": "GAGCCT",
+        "b_after": "GAGCCT"
+      },
+      "actual_mutation": {
+        "a_after": "GAGCCT",
+        "b_after": "GAGCCT"
+      },
+      "mutation_match": true,
+      "passed": true
+    },
+    {
+      "id": "fixture_gagcct_catcgt",
+      "category": "valid interior (required differing fixture)",
+      "description": "Equal-length strings ('GAGCCT', 'CATCGT') differing at 3 positions (indices 0, 2, 4).",
+      "inputs": {
+        "a": "GAGCCT",
+        "b": "CATCGT"
+      },
+      "preconditions": [
+        {
+          "rule": "a.length !== b.length evaluates 6 !== 6 (false)",
+          "source_line": "src/algorithms/string/hamming-distance/hammingDistance.js:16-18"
+        },
+        {
+          "rule": "a[i] !== b[i] holds at i=0 ('G'/'C'), i=2 ('G'/'T'), i=4 ('C'/'G') and fails at i=1,3,5, returning 3",
+          "source_line": "src/algorithms/string/hamming-distance/hammingDistance.js:22-28"
+        }
+      ],
+      "expected_return": {
+        "threw": false,
+        "error": null,
+        "distance": 3
+      },
+      "actual_return": {
+        "threw": false,
+        "error": null,
+        "distance": 3
+      },
+      "return_match": true,
+      "expected_mutation": {
+        "a_after": "GAGCCT",
+        "b_after": "CATCGT"
+      },
+      "actual_mutation": {
+        "a_after": "GAGCCT",
+        "b_after": "CATCGT"
+      },
+      "mutation_match": true,
+      "passed": true
+    },
+    {
+      "id": "all_differing_abc_xyz",
+      "category": "valid interior (maximum distance == length)",
+      "description": "Equal-length strings ('abc', 'xyz') with all 3 positions differing.",
+      "inputs": {
+        "a": "abc",
+        "b": "xyz"
+      },
+      "preconditions": [
+        {
+          "rule": "a.length !== b.length evaluates 3 !== 3 (false)",
+          "source_line": "src/algorithms/string/hamming-distance/hammingDistance.js:16-18"
+        },
+        {
+          "rule": "All 3 positions satisfy a[i] !== b[i], returning 3",
+          "source_line": "src/algorithms/string/hamming-distance/hammingDistance.js:22-28"
+        }
+      ],
+      "expected_return": {
+        "threw": false,
+        "error": null,
+        "distance": 3
+      },
+      "actual_return": {
+        "threw": false,
+        "error": null,
+        "distance": 3
+      },
+      "return_match": true,
+      "expected_mutation": {
+        "a_after": "abc",
+        "b_after": "xyz"
+      },
+      "actual_mutation": {
+        "a_after": "abc",
+        "b_after": "xyz"
+      },
+      "mutation_match": true,
+      "passed": true
+    },
+    {
+      "id": "unsupported_empty_vs_single",
+      "category": "unsupported boundary (length 0 vs 1)",
+      "description": "Empty string vs single character ('', 'a') across the smallest-domain boundary.",
+      "inputs": {
+        "a": "",
+        "b": "a"
+      },
+      "preconditions": [
+        {
+          "rule": "a.length !== b.length evaluates 0 !== 1 (true) and throws Error('Strings must be of the same length')",
+          "source_line": "src/algorithms/string/hamming-distance/hammingDistance.js:16-18"
+        }
+      ],
+      "expected_return": {
+        "threw": true,
+        "error": "Strings must be of the same length",
+        "distance": null
+      },
+      "actual_return": {
+        "threw": true,
+        "error": "Strings must be of the same length",
+        "distance": null
+      },
+      "return_match": true,
+      "expected_mutation": {
+        "a_after": "",
+        "b_after": "a"
+      },
+      "actual_mutation": {
+        "a_after": "",
+        "b_after": "a"
+      },
+      "mutation_match": true,
+      "passed": true
+    },
+    {
+      "id": "unsupported_single_vs_empty",
+      "category": "unsupported boundary (length 1 vs 0)",
+      "description": "Single character vs empty string ('a', '') on the symmetric unequal-length side.",
+      "inputs": {
+        "a": "a",
+        "b": ""
+      },
+      "preconditions": [
+        {
+          "rule": "a.length !== b.length evaluates 1 !== 0 (true) and throws Error('Strings must be of the same length')",
+          "source_line": "src/algorithms/string/hamming-distance/hammingDistance.js:16-18"
+        }
+      ],
+      "expected_return": {
+        "threw": true,
+        "error": "Strings must be of the same length",
+        "distance": null
+      },
+      "actual_return": {
+        "threw": true,
+        "error": "Strings must be of the same length",
+        "distance": null
+      },
+      "return_match": true,
+      "expected_mutation": {
+        "a_after": "a",
+        "b_after": ""
+      },
+      "actual_mutation": {
+        "a_after": "a",
+        "b_after": ""
+      },
+      "mutation_match": true,
+      "passed": true
+    },
+    {
+      "id": "unsupported_gagcct_vs_catcg",
+      "category": "unsupported boundary (length 6 vs 5)",
+      "description": "Unequal length boundary one character shorter than fixture ('GAGCCT', 'CATCG').",
+      "inputs": {
+        "a": "GAGCCT",
+        "b": "CATCG"
+      },
+      "preconditions": [
+        {
+          "rule": "a.length !== b.length evaluates 6 !== 5 (true) and throws Error('Strings must be of the same length')",
+          "source_line": "src/algorithms/string/hamming-distance/hammingDistance.js:16-18"
+        }
+      ],
+      "expected_return": {
+        "threw": true,
+        "error": "Strings must be of the same length",
+        "distance": null
+      },
+      "actual_return": {
+        "threw": true,
+        "error": "Strings must be of the same length",
+        "distance": null
+      },
+      "return_match": true,
+      "expected_mutation": {
+        "a_after": "GAGCCT",
+        "b_after": "CATCG"
+      },
+      "actual_mutation": {
+        "a_after": "GAGCCT",
+        "b_after": "CATCG"
+      },
+      "mutation_match": true,
+      "passed": true
+    },
+    {
+      "id": "unsupported_a_vs_aa",
+      "category": "unsupported interior (length 1 vs 2)",
+      "description": "Existing repository unequal-length case ('a', 'aa').",
+      "inputs": {
+        "a": "a",
+        "b": "aa"
+      },
+      "preconditions": [
+        {
+          "rule": "a.length !== b.length evaluates 1 !== 2 (true) and throws Error('Strings must be of the same length')",
+          "source_line": "src/algorithms/string/hamming-distance/hammingDistance.js:16-18"
+        }
+      ],
+      "expected_return": {
+        "threw": true,
+        "error": "Strings must be of the same length",
+        "distance": null
+      },
+      "actual_return": {
+        "threw": true,
+        "error": "Strings must be of the same length",
+        "distance": null
+      },
+      "return_match": true,
+      "expected_mutation": {
+        "a_after": "a",
+        "b_after": "aa"
+      },
+      "actual_mutation": {
+        "a_after": "a",
+        "b_after": "aa"
+      },
+      "mutation_match": true,
+      "passed": true
+    }
+  ],
+  "focused_jest": {
+    "command": "npx jest src/algorithms/string/hamming-distance/__test__/hammingDistance.test.js --watchAll=false",
+    "returncode": 0,
+    "num_total_tests": 2,
+    "num_passed_tests": 2,
+    "num_failed_tests": 0
+  },
+  "native_tests": {
+    "command": "npm test -- --watchAll=false",
+    "returncode": 0,
+    "num_total_tests": 595,
+    "num_passed_tests": 595,
+    "num_failed_tests": 0
+  },
+  "lint": {
+    "command": "npm run lint",
+    "returncode": 0
+  }
+}
