@@ -137,3 +137,166 @@ describe('eulerianPath', () => {
     expect(eulerianPathSet[9].getKey()).toBe(vertexF.getKey());
   });
 });
+
+describe('eulerianPath focused regressions (R51-T001)', () => {
+  it('returns the exact path for the smallest valid 2-vertex 1-edge input', () => {
+    const vertexA = new GraphVertex('A');
+    const vertexB = new GraphVertex('B');
+    const edgeAB = new GraphEdge(vertexA, vertexB);
+    const graph = new Graph();
+    graph.addEdge(edgeAB);
+
+    const expectedKeys = ['A', 'B'];
+    const actualVertices = eulerianPath(graph);
+
+    expect(actualVertices).toEqual([vertexA, vertexB]);
+    expect(actualVertices.map((vertex) => vertex.getKey())).toEqual(expectedKeys);
+  });
+
+  it('mutates the smallest valid graph by deleting traversed edges while keeping vertices', () => {
+    const vertexA = new GraphVertex('A');
+    const vertexB = new GraphVertex('B');
+    const edgeAB = new GraphEdge(vertexA, vertexB);
+    const graph = new Graph();
+    graph.addEdge(edgeAB);
+
+    eulerianPath(graph);
+
+    expect(graph.getAllEdges()).toEqual([]);
+    expect(vertexA.getEdges()).toEqual([]);
+    expect(vertexB.getEdges()).toEqual([]);
+    expect(vertexA.getDegree()).toBe(0);
+    expect(vertexB.getDegree()).toBe(0);
+    expect(graph.getAllVertices().map((vertex) => vertex.getKey())).toEqual(['A', 'B']);
+  });
+
+  it('handles the empty 0-edge graph boundary with empty result and no edges', () => {
+    const graph = new Graph();
+
+    const actualVertices = eulerianPath(graph);
+
+    expect(actualVertices).toEqual([]);
+    expect(graph.getAllEdges()).toEqual([]);
+    expect(graph.getAllVertices()).toEqual([]);
+  });
+
+  it('returns the exact path for an ordinary 4-vertex semi-Eulerian graph with a bridge', () => {
+    const vertexA = new GraphVertex('A');
+    const vertexB = new GraphVertex('B');
+    const vertexC = new GraphVertex('C');
+    const vertexD = new GraphVertex('D');
+
+    const edgeAB = new GraphEdge(vertexA, vertexB);
+    const edgeBC = new GraphEdge(vertexB, vertexC);
+    const edgeCA = new GraphEdge(vertexC, vertexA);
+    const edgeCD = new GraphEdge(vertexC, vertexD);
+
+    const graph = new Graph();
+    graph
+      .addEdge(edgeAB)
+      .addEdge(edgeBC)
+      .addEdge(edgeCA)
+      .addEdge(edgeCD);
+
+    const expectedKeys = ['C', 'B', 'A', 'C', 'D'];
+    const actualVertices = eulerianPath(graph);
+
+    expect(actualVertices).toEqual([vertexC, vertexB, vertexA, vertexC, vertexD]);
+    expect(actualVertices.map((vertex) => vertex.getKey())).toEqual(expectedKeys);
+  });
+
+  it('mutates the ordinary 4-vertex graph by removing all edges and preserving vertices', () => {
+    const vertexA = new GraphVertex('A');
+    const vertexB = new GraphVertex('B');
+    const vertexC = new GraphVertex('C');
+    const vertexD = new GraphVertex('D');
+
+    const edgeAB = new GraphEdge(vertexA, vertexB);
+    const edgeBC = new GraphEdge(vertexB, vertexC);
+    const edgeCA = new GraphEdge(vertexC, vertexA);
+    const edgeCD = new GraphEdge(vertexC, vertexD);
+
+    const graph = new Graph();
+    graph
+      .addEdge(edgeAB)
+      .addEdge(edgeBC)
+      .addEdge(edgeCA)
+      .addEdge(edgeCD);
+
+    eulerianPath(graph);
+
+    expect(graph.getAllEdges()).toEqual([]);
+    expect(vertexA.getDegree()).toBe(0);
+    expect(vertexB.getDegree()).toBe(0);
+    expect(vertexC.getDegree()).toBe(0);
+    expect(vertexD.getDegree()).toBe(0);
+    expect(graph.getAllVertices().map((vertex) => vertex.getKey())).toEqual(['A', 'B', 'C', 'D']);
+  });
+
+  it('returns an Eulerian circuit for repeated parallel edges between two vertices', () => {
+    const vertexA = new GraphVertex('A');
+    const vertexB = new GraphVertex('B');
+    const edgeAB = new GraphEdge(vertexA, vertexB);
+    const edgeBA = new GraphEdge(vertexB, vertexA);
+
+    const graph = new Graph();
+    graph
+      .addEdge(edgeAB)
+      .addEdge(edgeBA);
+
+    const expectedKeys = ['A', 'B', 'A'];
+    const actualVertices = eulerianPath(graph);
+
+    expect(actualVertices).toEqual([vertexA, vertexB, vertexA]);
+    expect(actualVertices.map((vertex) => vertex.getKey())).toEqual(expectedKeys);
+  });
+
+  it('mutates the parallel-edge multigraph by deleting both repeated edges', () => {
+    const vertexA = new GraphVertex('A');
+    const vertexB = new GraphVertex('B');
+    const edgeAB = new GraphEdge(vertexA, vertexB);
+    const edgeBA = new GraphEdge(vertexB, vertexA);
+
+    const graph = new Graph();
+    graph
+      .addEdge(edgeAB)
+      .addEdge(edgeBA);
+
+    eulerianPath(graph);
+
+    expect(graph.getAllEdges()).toEqual([]);
+    expect(vertexA.getEdges()).toEqual([]);
+    expect(vertexB.getEdges()).toEqual([]);
+    expect(vertexA.getDegree()).toBe(0);
+    expect(vertexB.getDegree()).toBe(0);
+    expect(graph.getAllVertices().map((vertex) => vertex.getKey())).toEqual(['A', 'B']);
+  });
+
+  it('throws on invalid odd-vertex count without mutating graph edges', () => {
+    const vertexA = new GraphVertex('A');
+    const vertexB = new GraphVertex('B');
+    const vertexC = new GraphVertex('C');
+    const vertexD = new GraphVertex('D');
+    const vertexE = new GraphVertex('E');
+
+    const edgeAB = new GraphEdge(vertexA, vertexB);
+    const edgeAC = new GraphEdge(vertexA, vertexC);
+    const edgeAD = new GraphEdge(vertexA, vertexD);
+    const edgeAE = new GraphEdge(vertexA, vertexE);
+
+    const graph = new Graph();
+    graph
+      .addEdge(edgeAB)
+      .addEdge(edgeAC)
+      .addEdge(edgeAD)
+      .addEdge(edgeAE);
+
+    expect(() => eulerianPath(graph)).toThrow('Eulerian path must contain two odd-ranked vertices');
+    expect(graph.getAllEdges().map((edge) => edge.getKey())).toEqual([
+      'A_B',
+      'A_C',
+      'A_D',
+      'A_E',
+    ]);
+  });
+});

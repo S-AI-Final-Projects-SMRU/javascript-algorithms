@@ -3,3 +3,7 @@ node_modules
 coverage
 .vscode
 .DS_Store
+
+# R51-T001: Large local Jest output files
+work/R51-T001/jest-full.json
+work/R51-T001/jest-focused.json
