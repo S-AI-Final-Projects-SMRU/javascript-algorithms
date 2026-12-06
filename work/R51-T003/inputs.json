@@ -1,0 +1,206 @@
+{
+  "target": "src/algorithms/search/binary-search/binarySearch.js",
+  "function": "binarySearch",
+  "cases": [
+    {
+      "id": "req_2468_first_2",
+      "category": "required fixture (first element)",
+      "array": [2, 4, 6, 8],
+      "seek": 2,
+      "comparator": "default",
+      "expected_valid_indices": [0]
+    },
+    {
+      "id": "req_2468_last_8",
+      "category": "required fixture (last element)",
+      "array": [2, 4, 6, 8],
+      "seek": 8,
+      "comparator": "default",
+      "expected_valid_indices": [3]
+    },
+    {
+      "id": "req_2468_missing_5",
+      "category": "required fixture (missing element)",
+      "array": [2, 4, 6, 8],
+      "seek": 5,
+      "comparator": "default",
+      "expected_valid_indices": [-1]
+    },
+    {
+      "id": "empty_array_number",
+      "category": "empty array",
+      "array": [],
+      "seek": 1,
+      "comparator": "default",
+      "expected_valid_indices": [-1]
+    },
+    {
+      "id": "singleton_found",
+      "category": "singleton array (found)",
+      "array": [7],
+      "seek": 7,
+      "comparator": "default",
+      "expected_valid_indices": [0]
+    },
+    {
+      "id": "singleton_missing_below",
+      "category": "singleton array (missing below)",
+      "array": [7],
+      "seek": 0,
+      "comparator": "default",
+      "expected_valid_indices": [-1]
+    },
+    {
+      "id": "singleton_missing_above",
+      "category": "singleton array (missing above)",
+      "array": [7],
+      "seek": 9,
+      "comparator": "default",
+      "expected_valid_indices": [-1]
+    },
+    {
+      "id": "two_elem_first",
+      "category": "two-element array (first)",
+      "array": [1, 3],
+      "seek": 1,
+      "comparator": "default",
+      "expected_valid_indices": [0]
+    },
+    {
+      "id": "two_elem_last",
+      "category": "two-element array (last)",
+      "array": [1, 3],
+      "seek": 3,
+      "comparator": "default",
+      "expected_valid_indices": [1]
+    },
+    {
+      "id": "two_elem_missing_middle",
+      "category": "two-element array (missing between)",
+      "array": [1, 3],
+      "seek": 2,
+      "comparator": "default",
+      "expected_valid_indices": [-1]
+    },
+    {
+      "id": "odd_length_middle",
+      "category": "middle element (odd length)",
+      "array": [1, 3, 5, 7, 9],
+      "seek": 5,
+      "comparator": "default",
+      "expected_valid_indices": [2]
+    },
+    {
+      "id": "even_length_middle_left",
+      "category": "middle element (even length)",
+      "array": [10, 20, 30, 40],
+      "seek": 20,
+      "comparator": "default",
+      "expected_valid_indices": [1]
+    },
+    {
+      "id": "even_length_middle_right",
+      "category": "middle element (even length)",
+      "array": [10, 20, 30, 40],
+      "seek": 30,
+      "comparator": "default",
+      "expected_valid_indices": [2]
+    },
+    {
+      "id": "missing_below_min",
+      "category": "missing element (below min)",
+      "array": [10, 20, 30, 40],
+      "seek": 5,
+      "comparator": "default",
+      "expected_valid_indices": [-1]
+    },
+    {
+      "id": "missing_above_max",
+      "category": "missing element (above max)",
+      "array": [10, 20, 30, 40],
+      "seek": 50,
+      "comparator": "default",
+      "expected_valid_indices": [-1]
+    },
+    {
+      "id": "duplicates_all_equal",
+      "category": "duplicates (all identical)",
+      "array": [5, 5, 5, 5],
+      "seek": 5,
+      "comparator": "default",
+      "expected_valid_indices": [0, 1, 2, 3]
+    },
+    {
+      "id": "duplicates_middle_run",
+      "category": "duplicates (middle run)",
+      "array": [1, 2, 2, 2, 3],
+      "seek": 2,
+      "comparator": "default",
+      "expected_valid_indices": [1, 2, 3]
+    },
+    {
+      "id": "duplicates_start",
+      "category": "duplicates (at start)",
+      "array": [1, 1, 2, 3],
+      "seek": 1,
+      "comparator": "default",
+      "expected_valid_indices": [0, 1]
+    },
+    {
+      "id": "duplicates_end",
+      "category": "duplicates (at end)",
+      "array": [1, 2, 3, 3],
+      "seek": 3,
+      "comparator": "default",
+      "expected_valid_indices": [2, 3]
+    },
+    {
+      "id": "boundary_negative_zero_positive_min",
+      "category": "boundary values (negative min)",
+      "array": [-10, -5, 0, 5, 10],
+      "seek": -10,
+      "comparator": "default",
+      "expected_valid_indices": [0]
+    },
+    {
+      "id": "boundary_zero",
+      "category": "boundary values (zero)",
+      "array": [-10, -5, 0, 5, 10],
+      "seek": 0,
+      "comparator": "default",
+      "expected_valid_indices": [2]
+    },
+    {
+      "id": "strings_middle",
+      "category": "strings (default comparator)",
+      "array": ["a", "b", "c"],
+      "seek": "b",
+      "comparator": "default",
+      "expected_valid_indices": [1]
+    },
+    {
+      "id": "custom_comparator_object_found",
+      "category": "custom comparator (object found)",
+      "array": [
+        {"key": 1, "value": "v1"},
+        {"key": 2, "value": "v2"},
+        {"key": 3, "value": "v3"}
+      ],
+      "seek": {"key": 2},
+      "comparator": "object_key",
+      "expected_valid_indices": [1]
+    },
+    {
+      "id": "custom_comparator_object_missing",
+      "category": "custom comparator (object missing)",
+      "array": [
+        {"key": 1, "value": "v1"},
+        {"key": 2, "value": "v2"},
+        {"key": 3, "value": "v3"}
+      ],
+      "seek": {"key": 4},
+      "comparator": "object_key",
+      "expected_valid_indices": [-1]
+    }
+  ]
+}
