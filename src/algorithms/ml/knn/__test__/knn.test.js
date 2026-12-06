@@ -68,4 +68,134 @@ describe('kNN', () => {
     const expectedClass = 3;
     expect(kNN(dataSet, labels, toClassify)).toBe(expectedClass);
   });
+
+  it('should satisfy literal regression fixtures without mutating inputs', () => {
+    // Fixture A: Smallest valid input.
+    const dataSetA = [[0]];
+    const labelsA = [7];
+    const toClassifyA = [0];
+    const kA = 1;
+    const expectedA = 7;
+
+    expect(kNN(dataSetA, labelsA, toClassifyA, kA)).toBe(expectedA);
+    expect(dataSetA).toEqual([[0]]);
+    expect(labelsA).toEqual([7]);
+    expect(toClassifyA).toEqual([0]);
+
+    // Fixture B: Ordinary input.
+    // Distances to [1, 0] rounded to 2 decimals:
+    // [0, 0] -> 1 (label 1), [2, 0] -> 1 (label 1),
+    // [0, 2] -> 2.24 (label 2), [5, 5] -> 6.4 (label 2).
+    // Top 3 neighbors have labels [1, 1, 2]; majority class is 1.
+    const dataSetB = [
+      [0, 0],
+      [2, 0],
+      [0, 2],
+      [5, 5],
+    ];
+    const labelsB = [1, 1, 2, 2];
+    const toClassifyB = [1, 0];
+    const kB = 3;
+    const expectedB = 1;
+
+    expect(kNN(dataSetB, labelsB, toClassifyB, kB)).toBe(expectedB);
+    expect(dataSetB).toEqual([
+      [0, 0],
+      [2, 0],
+      [0, 2],
+      [5, 5],
+    ]);
+    expect(labelsB).toEqual([1, 1, 2, 2]);
+    expect(toClassifyB).toEqual([1, 0]);
+  });
+
+  it('should satisfy property-based invariants across 120 deterministic seeded cases', () => {
+    const createRng = (initialSeed) => {
+      let state = initialSeed;
+      return () => {
+        state = (state * 1664525 + 1013904223) % 4294967296;
+        return state / 4294967296;
+      };
+    };
+
+    const randInt = (rng, min, max) => min + Math.floor(rng() * (max - min + 1));
+
+    const independentKnnReference = (dataSet, labels, toClassify, k) => {
+      const distances = dataSet.map((point, idx) => {
+        let sumSq = 0;
+        for (let d = 0; d < point.length; d += 1) {
+          sumSq += (point[d] - toClassify[d]) ** 2;
+        }
+        return {
+          dist: Number(Math.sqrt(sumSq).toFixed(2)),
+          label: labels[idx],
+        };
+      });
+
+      const kNearest = distances
+        .sort((a, b) => {
+          if (a.dist === b.dist) return 0;
+          return a.dist < b.dist ? -1 : 1;
+        })
+        .slice(0, k);
+
+      const counts = {};
+      let topClass = 0;
+      let topCount = 0;
+      for (let i = 0; i < kNearest.length; i += 1) {
+        const currentLabel = kNearest[i].label;
+        counts[currentLabel] = (counts[currentLabel] || 0) + 1;
+        if (counts[currentLabel] > topCount) {
+          topCount = counts[currentLabel];
+          topClass = currentLabel;
+        }
+      }
+      return topClass;
+    };
+
+    const rng = createRng(51004);
+    const totalCases = 120;
+
+    for (let caseIndex = 0; caseIndex < totalCases; caseIndex += 1) {
+      const n = randInt(rng, 1, 12);
+      const dims = randInt(rng, 1, 4);
+      const k = randInt(rng, 1, n);
+
+      const dataSet = [];
+      const labels = [];
+      for (let i = 0; i < n; i += 1) {
+        const point = [];
+        for (let d = 0; d < dims; d += 1) {
+          point.push(randInt(rng, -10, 10) / 2);
+        }
+        dataSet.push(point);
+        labels.push(randInt(rng, 1, 4));
+      }
+
+      const toClassify = [];
+      for (let d = 0; d < dims; d += 1) {
+        toClassify.push(randInt(rng, -10, 10) / 2);
+      }
+
+      const dataSetSnapshot = dataSet.map((row) => [...row]);
+      const labelsSnapshot = [...labels];
+      const querySnapshot = [...toClassify];
+
+      const expected = independentKnnReference(dataSetSnapshot, labelsSnapshot, querySnapshot, k);
+      const actual1 = kNN(dataSet, labels, toClassify, k);
+      const actual2 = kNN(
+        dataSetSnapshot.map((row) => [...row]),
+        [...labelsSnapshot],
+        [...querySnapshot],
+        k,
+      );
+
+      expect(typeof actual1).toBe('number');
+      expect(actual1).toBe(expected);
+      expect(actual2).toBe(actual1);
+      expect(dataSet).toEqual(dataSetSnapshot);
+      expect(labels).toEqual(labelsSnapshot);
+      expect(toClassify).toEqual(querySnapshot);
+    }
+  });
 });

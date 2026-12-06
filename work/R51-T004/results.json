@@ -1,0 +1,7851 @@
+{
+  "target": "src/algorithms/ml/knn/kNN.js",
+  "versions": {
+    "python3": "Python 3.14.7",
+    "node": "v26.9.0",
+    "npm": "11.19.1",
+    "jest": "30.1.3",
+    "eslint": "v8.57.1",
+    "git_head": "85293e3"
+  },
+  "total_cases": 122,
+  "passed_cases": 122,
+  "failed_cases": 0,
+  "all_passed": true,
+  "cases": [
+    {
+      "id": "fixture_a_smallest_valid",
+      "kind": "literal_fixture",
+      "inputs": {
+        "dataSet": [
+          [
+            0
+          ]
+        ],
+        "labels": [
+          7
+        ],
+        "toClassify": [
+          0
+        ],
+        "k": 1
+      },
+      "expected": 7,
+      "actual": {
+        "prediction_1": 7,
+        "prediction_2": 7,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "fixture_b_ordinary",
+      "kind": "literal_fixture",
+      "inputs": {
+        "dataSet": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            5,
+            5
+          ]
+        ],
+        "labels": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "toClassify": [
+          1,
+          0
+        ],
+        "k": 3
+      },
+      "expected": 1,
+      "actual": {
+        "prediction_1": 1,
+        "prediction_2": 1,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_000",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -1.0,
+            0.5
+          ],
+          [
+            1.5,
+            -0.5
+          ],
+          [
+            0.0,
+            2.0
+          ]
+        ],
+        "labels": [
+          2,
+          1,
+          2
+        ],
+        "toClassify": [
+          0.0,
+          0.5
+        ],
+        "k": 2
+      },
+      "expected": 2,
+      "actual": {
+        "prediction_1": 2,
+        "prediction_2": 2,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_001",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -2.0
+          ],
+          [
+            -0.5
+          ],
+          [
+            -2.5
+          ],
+          [
+            -0.5
+          ],
+          [
+            -3.5
+          ],
+          [
+            4.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            0.0
+          ],
+          [
+            0.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            3.0
+          ]
+        ],
+        "labels": [
+          2,
+          3,
+          4,
+          4,
+          3,
+          2,
+          1,
+          4,
+          3,
+          1,
+          4
+        ],
+        "toClassify": [
+          -1.0
+        ],
+        "k": 2
+      },
+      "expected": 1,
+      "actual": {
+        "prediction_1": 1,
+        "prediction_2": 1,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_002",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            0.0,
+            1.0,
+            -4.5
+          ]
+        ],
+        "labels": [
+          2
+        ],
+        "toClassify": [
+          -4.5,
+          0.5,
+          1.5
+        ],
+        "k": 1
+      },
+      "expected": 2,
+      "actual": {
+        "prediction_1": 2,
+        "prediction_2": 2,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_003",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            4.5,
+            1.0
+          ],
+          [
+            2.5,
+            -1.5
+          ],
+          [
+            -0.5,
+            -1.5
+          ],
+          [
+            -4.5,
+            0.0
+          ],
+          [
+            0.0,
+            0.5
+          ],
+          [
+            3.0,
+            -3.0
+          ],
+          [
+            -2.5,
+            1.0
+          ],
+          [
+            0.5,
+            4.0
+          ],
+          [
+            -4.0,
+            -3.5
+          ],
+          [
+            2.5,
+            1.5
+          ],
+          [
+            -4.5,
+            -1.0
+          ],
+          [
+            3.0,
+            -2.5
+          ]
+        ],
+        "labels": [
+          1,
+          1,
+          3,
+          4,
+          4,
+          4,
+          1,
+          3,
+          1,
+          3,
+          2,
+          1
+        ],
+        "toClassify": [
+          -2.0,
+          -4.0
+        ],
+        "k": 6
+      },
+      "expected": 4,
+      "actual": {
+        "prediction_1": 4,
+        "prediction_2": 4,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_004",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -4.5
+          ],
+          [
+            0.5
+          ],
+          [
+            4.0
+          ],
+          [
+            5.0
+          ],
+          [
+            3.5
+          ],
+          [
+            3.0
+          ],
+          [
+            -2.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            5.0
+          ],
+          [
+            -0.5
+          ]
+        ],
+        "labels": [
+          1,
+          4,
+          4,
+          4,
+          2,
+          1,
+          1,
+          3,
+          1,
+          2
+        ],
+        "toClassify": [
+          -2.5
+        ],
+        "k": 8
+      },
+      "expected": 1,
+      "actual": {
+        "prediction_1": 1,
+        "prediction_2": 1,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_005",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            0.5,
+            0.0,
+            -5.0,
+            -2.0
+          ],
+          [
+            -5.0,
+            -1.5,
+            3.5,
+            -2.0
+          ],
+          [
+            3.0,
+            1.0,
+            4.5,
+            0.0
+          ],
+          [
+            0.5,
+            4.5,
+            -4.0,
+            5.0
+          ],
+          [
+            -4.0,
+            3.0,
+            3.5,
+            -2.5
+          ],
+          [
+            -4.5,
+            3.5,
+            -0.5,
+            -2.0
+          ],
+          [
+            3.5,
+            -3.0,
+            0.5,
+            -1.5
+          ],
+          [
+            2.0,
+            -1.5,
+            3.0,
+            1.5
+          ],
+          [
+            0.0,
+            4.0,
+            -2.5,
+            -1.0
+          ],
+          [
+            0.5,
+            4.5,
+            3.0,
+            -3.0
+          ]
+        ],
+        "labels": [
+          4,
+          3,
+          4,
+          1,
+          4,
+          1,
+          2,
+          3,
+          1,
+          3
+        ],
+        "toClassify": [
+          -4.5,
+          5.0,
+          -3.5,
+          -4.0
+        ],
+        "k": 10
+      },
+      "expected": 1,
+      "actual": {
+        "prediction_1": 1,
+        "prediction_2": 1,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_006",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -5.0,
+            -3.0,
+            -4.0
+          ],
+          [
+            5.0,
+            0.5,
+            0.5
+          ],
+          [
+            1.5,
+            1.0,
+            3.5
+          ],
+          [
+            -4.5,
+            4.0,
+            -0.5
+          ],
+          [
+            -1.5,
+            2.5,
+            -1.0
+          ],
+          [
+            -3.5,
+            0.0,
+            -2.0
+          ],
+          [
+            4.0,
+            0.5,
+            0.5
+          ],
+          [
+            2.5,
+            -4.0,
+            0.5
+          ],
+          [
+            2.0,
+            -4.5,
+            4.5
+          ],
+          [
+            -1.5,
+            5.0,
+            -1.5
+          ],
+          [
+            -5.0,
+            -4.5,
+            5.0
+          ]
+        ],
+        "labels": [
+          3,
+          3,
+          4,
+          4,
+          1,
+          4,
+          4,
+          4,
+          2,
+          3,
+          3
+        ],
+        "toClassify": [
+          3.5,
+          2.0,
+          -2.0
+        ],
+        "k": 2
+      },
+      "expected": 4,
+      "actual": {
+        "prediction_1": 4,
+        "prediction_2": 4,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_007",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -2.0,
+            0.5,
+            0.0,
+            4.0
+          ],
+          [
+            -4.5,
+            -1.0,
+            3.5,
+            1.0
+          ],
+          [
+            -3.5,
+            2.5,
+            -2.0,
+            5.0
+          ],
+          [
+            -4.0,
+            5.0,
+            -1.5,
+            5.0
+          ]
+        ],
+        "labels": [
+          4,
+          1,
+          1,
+          2
+        ],
+        "toClassify": [
+          -5.0,
+          -4.0,
+          5.0,
+          0.0
+        ],
+        "k": 1
+      },
+      "expected": 1,
+      "actual": {
+        "prediction_1": 1,
+        "prediction_2": 1,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_008",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            3.0
+          ],
+          [
+            -0.5
+          ],
+          [
+            5.0
+          ],
+          [
+            0.0
+          ],
+          [
+            -4.0
+          ],
+          [
+            0.0
+          ],
+          [
+            1.5
+          ],
+          [
+            2.0
+          ]
+        ],
+        "labels": [
+          4,
+          2,
+          2,
+          1,
+          3,
+          1,
+          4,
+          3
+        ],
+        "toClassify": [
+          -3.5
+        ],
+        "k": 5
+      },
+      "expected": 1,
+      "actual": {
+        "prediction_1": 1,
+        "prediction_2": 1,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_009",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            5.0,
+            2.5
+          ],
+          [
+            -3.0,
+            4.0
+          ]
+        ],
+        "labels": [
+          1,
+          2
+        ],
+        "toClassify": [
+          1.0,
+          2.5
+        ],
+        "k": 1
+      },
+      "expected": 1,
+      "actual": {
+        "prediction_1": 1,
+        "prediction_2": 1,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_010",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            0.5,
+            0.5,
+            -2.5,
+            4.5
+          ],
+          [
+            0.5,
+            -5.0,
+            -4.5,
+            3.0
+          ],
+          [
+            0.5,
+            1.5,
+            4.5,
+            0.0
+          ],
+          [
+            3.5,
+            -3.5,
+            4.5,
+            0.0
+          ],
+          [
+            3.5,
+            1.5,
+            -5.0,
+            1.0
+          ],
+          [
+            1.0,
+            -2.5,
+            -4.5,
+            -4.5
+          ],
+          [
+            0.5,
+            -2.5,
+            2.0,
+            -4.5
+          ],
+          [
+            -0.5,
+            2.0,
+            -1.0,
+            0.0
+          ]
+        ],
+        "labels": [
+          3,
+          1,
+          1,
+          1,
+          3,
+          1,
+          1,
+          2
+        ],
+        "toClassify": [
+          -4.5,
+          3.5,
+          -4.0,
+          3.0
+        ],
+        "k": 3
+      },
+      "expected": 3,
+      "actual": {
+        "prediction_1": 3,
+        "prediction_2": 3,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_011",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -2.0,
+            -4.0,
+            5.0,
+            -1.0
+          ],
+          [
+            -5.0,
+            -2.5,
+            -3.5,
+            -1.5
+          ],
+          [
+            -4.0,
+            -2.5,
+            0.0,
+            -0.5
+          ],
+          [
+            -0.5,
+            -1.5,
+            2.5,
+            -3.5
+          ],
+          [
+            -3.5,
+            -0.5,
+            -5.0,
+            -1.0
+          ],
+          [
+            4.5,
+            0.5,
+            3.0,
+            -4.0
+          ],
+          [
+            3.0,
+            -0.5,
+            3.5,
+            2.0
+          ],
+          [
+            0.0,
+            1.5,
+            1.5,
+            2.5
+          ]
+        ],
+        "labels": [
+          1,
+          2,
+          3,
+          1,
+          2,
+          2,
+          4,
+          4
+        ],
+        "toClassify": [
+          -2.0,
+          4.0,
+          5.0,
+          -3.0
+        ],
+        "k": 6
+      },
+      "expected": 1,
+      "actual": {
+        "prediction_1": 1,
+        "prediction_2": 1,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_012",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -1.5,
+            0.0,
+            -0.5,
+            -2.0
+          ],
+          [
+            -4.5,
+            -5.0,
+            3.5,
+            -4.5
+          ],
+          [
+            3.5,
+            5.0,
+            3.5,
+            -1.5
+          ],
+          [
+            3.5,
+            4.5,
+            -3.5,
+            4.5
+          ],
+          [
+            3.0,
+            -1.0,
+            -1.5,
+            4.5
+          ],
+          [
+            -2.5,
+            -1.0,
+            2.0,
+            0.0
+          ]
+        ],
+        "labels": [
+          4,
+          4,
+          4,
+          1,
+          2,
+          3
+        ],
+        "toClassify": [
+          -1.0,
+          -2.5,
+          1.5,
+          -4.5
+        ],
+        "k": 2
+      },
+      "expected": 4,
+      "actual": {
+        "prediction_1": 4,
+        "prediction_2": 4,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_013",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -1.5
+          ],
+          [
+            5.0
+          ],
+          [
+            -3.5
+          ],
+          [
+            -5.0
+          ],
+          [
+            1.5
+          ],
+          [
+            2.0
+          ],
+          [
+            -4.5
+          ],
+          [
+            -4.5
+          ],
+          [
+            -2.5
+          ]
+        ],
+        "labels": [
+          1,
+          1,
+          4,
+          4,
+          1,
+          1,
+          4,
+          2,
+          3
+        ],
+        "toClassify": [
+          3.0
+        ],
+        "k": 9
+      },
+      "expected": 1,
+      "actual": {
+        "prediction_1": 1,
+        "prediction_2": 1,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_014",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -4.0
+          ],
+          [
+            -3.0
+          ],
+          [
+            -3.5
+          ],
+          [
+            -1.0
+          ],
+          [
+            -3.5
+          ]
+        ],
+        "labels": [
+          3,
+          4,
+          3,
+          1,
+          4
+        ],
+        "toClassify": [
+          3.0
+        ],
+        "k": 3
+      },
+      "expected": 1,
+      "actual": {
+        "prediction_1": 1,
+        "prediction_2": 1,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_015",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            0.0,
+            -0.5
+          ],
+          [
+            -4.5,
+            -1.5
+          ],
+          [
+            -5.0,
+            -3.0
+          ],
+          [
+            -4.5,
+            0.5
+          ],
+          [
+            3.0,
+            -5.0
+          ],
+          [
+            -2.5,
+            5.0
+          ],
+          [
+            -2.0,
+            2.5
+          ],
+          [
+            -1.0,
+            -1.5
+          ],
+          [
+            2.0,
+            1.5
+          ]
+        ],
+        "labels": [
+          4,
+          1,
+          2,
+          2,
+          2,
+          2,
+          3,
+          2,
+          4
+        ],
+        "toClassify": [
+          0.0,
+          0.5
+        ],
+        "k": 8
+      },
+      "expected": 2,
+      "actual": {
+        "prediction_1": 2,
+        "prediction_2": 2,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_016",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -2.0,
+            4.0,
+            -3.0
+          ],
+          [
+            2.0,
+            -4.0,
+            4.0
+          ],
+          [
+            2.5,
+            -1.5,
+            -0.5
+          ],
+          [
+            0.0,
+            5.0,
+            5.0
+          ],
+          [
+            2.5,
+            -3.5,
+            2.5
+          ],
+          [
+            2.5,
+            1.0,
+            1.5
+          ],
+          [
+            3.0,
+            3.5,
+            0.0
+          ]
+        ],
+        "labels": [
+          1,
+          1,
+          1,
+          4,
+          2,
+          1,
+          2
+        ],
+        "toClassify": [
+          -0.5,
+          -4.5,
+          5.0
+        ],
+        "k": 3
+      },
+      "expected": 1,
+      "actual": {
+        "prediction_1": 1,
+        "prediction_2": 1,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_017",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            3.0
+          ],
+          [
+            -3.5
+          ],
+          [
+            -2.0
+          ],
+          [
+            5.0
+          ],
+          [
+            4.0
+          ],
+          [
+            2.0
+          ],
+          [
+            0.5
+          ],
+          [
+            -5.0
+          ],
+          [
+            3.0
+          ],
+          [
+            4.0
+          ],
+          [
+            -3.0
+          ]
+        ],
+        "labels": [
+          3,
+          3,
+          1,
+          2,
+          4,
+          2,
+          1,
+          3,
+          1,
+          2,
+          4
+        ],
+        "toClassify": [
+          1.5
+        ],
+        "k": 2
+      },
+      "expected": 2,
+      "actual": {
+        "prediction_1": 2,
+        "prediction_2": 2,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_018",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -3.0,
+            -5.0
+          ],
+          [
+            4.5,
+            4.0
+          ]
+        ],
+        "labels": [
+          2,
+          4
+        ],
+        "toClassify": [
+          4.0,
+          -1.5
+        ],
+        "k": 1
+      },
+      "expected": 4,
+      "actual": {
+        "prediction_1": 4,
+        "prediction_2": 4,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_019",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            2.0
+          ],
+          [
+            1.5
+          ]
+        ],
+        "labels": [
+          1,
+          1
+        ],
+        "toClassify": [
+          -4.0
+        ],
+        "k": 1
+      },
+      "expected": 1,
+      "actual": {
+        "prediction_1": 1,
+        "prediction_2": 1,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_020",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            5.0,
+            -3.5,
+            -2.0
+          ],
+          [
+            -3.0,
+            3.5,
+            -3.0
+          ],
+          [
+            -3.0,
+            0.0,
+            0.5
+          ],
+          [
+            -1.5,
+            0.0,
+            -4.5
+          ],
+          [
+            3.5,
+            -5.0,
+            4.0
+          ],
+          [
+            0.0,
+            2.5,
+            -1.5
+          ]
+        ],
+        "labels": [
+          2,
+          3,
+          2,
+          3,
+          3,
+          1
+        ],
+        "toClassify": [
+          1.0,
+          3.5,
+          -3.5
+        ],
+        "k": 6
+      },
+      "expected": 3,
+      "actual": {
+        "prediction_1": 3,
+        "prediction_2": 3,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_021",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            4.5,
+            1.5
+          ],
+          [
+            -1.5,
+            3.5
+          ],
+          [
+            5.0,
+            0.5
+          ],
+          [
+            -0.5,
+            2.0
+          ],
+          [
+            2.0,
+            3.5
+          ],
+          [
+            -3.0,
+            -1.0
+          ],
+          [
+            3.5,
+            3.0
+          ],
+          [
+            -4.0,
+            0.5
+          ]
+        ],
+        "labels": [
+          2,
+          4,
+          3,
+          1,
+          3,
+          4,
+          2,
+          3
+        ],
+        "toClassify": [
+          2.0,
+          1.5
+        ],
+        "k": 1
+      },
+      "expected": 3,
+      "actual": {
+        "prediction_1": 3,
+        "prediction_2": 3,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_022",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -4.5
+          ],
+          [
+            0.0
+          ],
+          [
+            -4.5
+          ],
+          [
+            -3.5
+          ],
+          [
+            3.0
+          ]
+        ],
+        "labels": [
+          1,
+          1,
+          1,
+          4,
+          4
+        ],
+        "toClassify": [
+          -5.0
+        ],
+        "k": 2
+      },
+      "expected": 1,
+      "actual": {
+        "prediction_1": 1,
+        "prediction_2": 1,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_023",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -1.0,
+            1.5
+          ],
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            4.0,
+            2.5
+          ],
+          [
+            2.5,
+            -3.0
+          ],
+          [
+            3.5,
+            -3.0
+          ]
+        ],
+        "labels": [
+          2,
+          3,
+          1,
+          3,
+          1
+        ],
+        "toClassify": [
+          1.5,
+          -3.0
+        ],
+        "k": 1
+      },
+      "expected": 3,
+      "actual": {
+        "prediction_1": 3,
+        "prediction_2": 3,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_024",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            2.0
+          ],
+          [
+            -3.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -5.0
+          ],
+          [
+            -3.0
+          ],
+          [
+            3.5
+          ],
+          [
+            4.5
+          ],
+          [
+            -2.5
+          ],
+          [
+            2.0
+          ],
+          [
+            3.0
+          ],
+          [
+            2.0
+          ]
+        ],
+        "labels": [
+          1,
+          2,
+          3,
+          4,
+          2,
+          1,
+          1,
+          2,
+          3,
+          4,
+          2,
+          2
+        ],
+        "toClassify": [
+          -3.5
+        ],
+        "k": 1
+      },
+      "expected": 2,
+      "actual": {
+        "prediction_1": 2,
+        "prediction_2": 2,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_025",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -3.0,
+            2.5
+          ],
+          [
+            3.5,
+            1.5
+          ],
+          [
+            0.0,
+            3.0
+          ],
+          [
+            -2.0,
+            -3.5
+          ],
+          [
+            -3.5,
+            -1.0
+          ],
+          [
+            0.5,
+            -1.0
+          ],
+          [
+            -2.5,
+            3.5
+          ],
+          [
+            -3.0,
+            -4.5
+          ]
+        ],
+        "labels": [
+          4,
+          4,
+          4,
+          1,
+          3,
+          4,
+          2,
+          2
+        ],
+        "toClassify": [
+          0.5,
+          -2.5
+        ],
+        "k": 4
+      },
+      "expected": 4,
+      "actual": {
+        "prediction_1": 4,
+        "prediction_2": 4,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_026",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -1.0,
+            -2.5,
+            4.0,
+            -4.0
+          ]
+        ],
+        "labels": [
+          1
+        ],
+        "toClassify": [
+          -2.0,
+          2.5,
+          -3.0,
+          4.0
+        ],
+        "k": 1
+      },
+      "expected": 1,
+      "actual": {
+        "prediction_1": 1,
+        "prediction_2": 1,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_027",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            0.0,
+            -1.5,
+            5.0
+          ],
+          [
+            1.0,
+            -4.5,
+            4.5
+          ],
+          [
+            -1.0,
+            -5.0,
+            -2.0
+          ],
+          [
+            3.0,
+            -3.0,
+            4.0
+          ],
+          [
+            -4.5,
+            5.0,
+            0.5
+          ],
+          [
+            -0.5,
+            2.0,
+            4.0
+          ],
+          [
+            0.0,
+            1.0,
+            -1.0
+          ],
+          [
+            4.0,
+            -4.0,
+            5.0
+          ],
+          [
+            0.0,
+            2.5,
+            0.5
+          ],
+          [
+            0.0,
+            -1.0,
+            3.0
+          ]
+        ],
+        "labels": [
+          2,
+          1,
+          2,
+          1,
+          3,
+          4,
+          2,
+          3,
+          1,
+          3
+        ],
+        "toClassify": [
+          1.5,
+          -4.0,
+          -3.0
+        ],
+        "k": 3
+      },
+      "expected": 2,
+      "actual": {
+        "prediction_1": 2,
+        "prediction_2": 2,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_028",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -1.0,
+            2.0
+          ],
+          [
+            5.0,
+            3.5
+          ],
+          [
+            -1.0,
+            0.5
+          ],
+          [
+            -0.5,
+            -4.0
+          ]
+        ],
+        "labels": [
+          1,
+          1,
+          3,
+          3
+        ],
+        "toClassify": [
+          -4.0,
+          -2.0
+        ],
+        "k": 1
+      },
+      "expected": 3,
+      "actual": {
+        "prediction_1": 3,
+        "prediction_2": 3,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_029",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -2.5,
+            -2.0
+          ],
+          [
+            1.0,
+            -2.0
+          ],
+          [
+            -4.0,
+            -4.5
+          ],
+          [
+            1.0,
+            3.5
+          ],
+          [
+            -2.5,
+            2.5
+          ],
+          [
+            -1.5,
+            -2.0
+          ],
+          [
+            -3.0,
+            5.0
+          ],
+          [
+            3.5,
+            -4.5
+          ]
+        ],
+        "labels": [
+          2,
+          1,
+          3,
+          1,
+          2,
+          1,
+          4,
+          2
+        ],
+        "toClassify": [
+          4.5,
+          4.0
+        ],
+        "k": 8
+      },
+      "expected": 1,
+      "actual": {
+        "prediction_1": 1,
+        "prediction_2": 1,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_030",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            2.5,
+            -0.5
+          ],
+          [
+            -2.5,
+            1.0
+          ],
+          [
+            -1.5,
+            -2.5
+          ]
+        ],
+        "labels": [
+          1,
+          1,
+          2
+        ],
+        "toClassify": [
+          -1.5,
+          -2.0
+        ],
+        "k": 2
+      },
+      "expected": 2,
+      "actual": {
+        "prediction_1": 2,
+        "prediction_2": 2,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_031",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -1.0
+          ],
+          [
+            -5.0
+          ]
+        ],
+        "labels": [
+          4,
+          1
+        ],
+        "toClassify": [
+          -4.0
+        ],
+        "k": 1
+      },
+      "expected": 1,
+      "actual": {
+        "prediction_1": 1,
+        "prediction_2": 1,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_032",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            0.0,
+            -4.0,
+            -4.0,
+            3.5
+          ]
+        ],
+        "labels": [
+          4
+        ],
+        "toClassify": [
+          -1.0,
+          1.0,
+          -5.0,
+          1.0
+        ],
+        "k": 1
+      },
+      "expected": 4,
+      "actual": {
+        "prediction_1": 4,
+        "prediction_2": 4,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_033",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -2.5
+          ],
+          [
+            1.0
+          ],
+          [
+            -4.0
+          ],
+          [
+            4.5
+          ]
+        ],
+        "labels": [
+          2,
+          4,
+          2,
+          1
+        ],
+        "toClassify": [
+          -3.0
+        ],
+        "k": 4
+      },
+      "expected": 2,
+      "actual": {
+        "prediction_1": 2,
+        "prediction_2": 2,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_034",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            1.0,
+            -4.0,
+            1.0,
+            1.0
+          ],
+          [
+            -0.5,
+            -3.0,
+            1.5,
+            -2.0
+          ],
+          [
+            2.5,
+            1.0,
+            5.0,
+            5.0
+          ]
+        ],
+        "labels": [
+          3,
+          1,
+          2
+        ],
+        "toClassify": [
+          -3.0,
+          2.5,
+          2.0,
+          1.0
+        ],
+        "k": 1
+      },
+      "expected": 1,
+      "actual": {
+        "prediction_1": 1,
+        "prediction_2": 1,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_035",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            3.5,
+            -1.0,
+            3.5,
+            -0.5
+          ],
+          [
+            -5.0,
+            3.0,
+            -2.5,
+            1.5
+          ]
+        ],
+        "labels": [
+          1,
+          1
+        ],
+        "toClassify": [
+          4.5,
+          -1.5,
+          3.5,
+          -5.0
+        ],
+        "k": 1
+      },
+      "expected": 1,
+      "actual": {
+        "prediction_1": 1,
+        "prediction_2": 1,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_036",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -0.5,
+            -1.5,
+            0.5
+          ]
+        ],
+        "labels": [
+          2
+        ],
+        "toClassify": [
+          5.0,
+          0.0,
+          -0.5
+        ],
+        "k": 1
+      },
+      "expected": 2,
+      "actual": {
+        "prediction_1": 2,
+        "prediction_2": 2,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_037",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            5.0,
+            0.0,
+            1.0
+          ],
+          [
+            -0.5,
+            -2.0,
+            5.0
+          ],
+          [
+            3.5,
+            -4.0,
+            3.5
+          ],
+          [
+            -4.5,
+            -1.5,
+            2.0
+          ],
+          [
+            -4.5,
+            -0.5,
+            0.0
+          ],
+          [
+            -0.5,
+            2.0,
+            -4.0
+          ],
+          [
+            -3.0,
+            2.5,
+            5.0
+          ],
+          [
+            -1.5,
+            -4.5,
+            0.0
+          ],
+          [
+            0.5,
+            -3.5,
+            -2.5
+          ],
+          [
+            -1.0,
+            1.0,
+            5.0
+          ]
+        ],
+        "labels": [
+          4,
+          4,
+          3,
+          4,
+          2,
+          4,
+          2,
+          3,
+          1,
+          2
+        ],
+        "toClassify": [
+          -2.5,
+          4.0,
+          0.0
+        ],
+        "k": 5
+      },
+      "expected": 2,
+      "actual": {
+        "prediction_1": 2,
+        "prediction_2": 2,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_038",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -5.0,
+            3.0,
+            4.5,
+            5.0
+          ],
+          [
+            2.0,
+            1.0,
+            3.0,
+            0.0
+          ],
+          [
+            -3.0,
+            -1.5,
+            -2.0,
+            -3.5
+          ],
+          [
+            2.0,
+            -4.0,
+            0.0,
+            0.5
+          ]
+        ],
+        "labels": [
+          4,
+          3,
+          2,
+          2
+        ],
+        "toClassify": [
+          -4.0,
+          -5.0,
+          1.0,
+          5.0
+        ],
+        "k": 3
+      },
+      "expected": 2,
+      "actual": {
+        "prediction_1": 2,
+        "prediction_2": 2,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_039",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -1.5
+          ],
+          [
+            -2.0
+          ],
+          [
+            0.5
+          ],
+          [
+            0.0
+          ],
+          [
+            2.0
+          ],
+          [
+            2.5
+          ],
+          [
+            -3.0
+          ],
+          [
+            -5.0
+          ],
+          [
+            3.0
+          ],
+          [
+            3.5
+          ],
+          [
+            -1.5
+          ]
+        ],
+        "labels": [
+          4,
+          2,
+          4,
+          2,
+          3,
+          3,
+          2,
+          1,
+          4,
+          2,
+          3
+        ],
+        "toClassify": [
+          -2.0
+        ],
+        "k": 4
+      },
+      "expected": 2,
+      "actual": {
+        "prediction_1": 2,
+        "prediction_2": 2,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_040",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -4.5,
+            5.0
+          ],
+          [
+            -3.0,
+            -1.5
+          ],
+          [
+            1.5,
+            0.5
+          ],
+          [
+            4.0,
+            -4.0
+          ],
+          [
+            -2.0,
+            2.0
+          ],
+          [
+            0.0,
+            2.0
+          ],
+          [
+            -3.0,
+            -5.0
+          ],
+          [
+            -4.5,
+            3.0
+          ],
+          [
+            -3.0,
+            2.5
+          ]
+        ],
+        "labels": [
+          3,
+          1,
+          4,
+          3,
+          2,
+          2,
+          2,
+          3,
+          2
+        ],
+        "toClassify": [
+          3.0,
+          2.5
+        ],
+        "k": 7
+      },
+      "expected": 2,
+      "actual": {
+        "prediction_1": 2,
+        "prediction_2": 2,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_041",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -4.5,
+            3.0
+          ],
+          [
+            -3.5,
+            -1.5
+          ],
+          [
+            4.0,
+            -5.0
+          ],
+          [
+            4.0,
+            -2.0
+          ]
+        ],
+        "labels": [
+          3,
+          4,
+          2,
+          3
+        ],
+        "toClassify": [
+          0.5,
+          0.5
+        ],
+        "k": 4
+      },
+      "expected": 3,
+      "actual": {
+        "prediction_1": 3,
+        "prediction_2": 3,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_042",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -5.0,
+            -0.5,
+            3.0
+          ],
+          [
+            5.0,
+            0.5,
+            0.5
+          ],
+          [
+            -5.0,
+            -4.5,
+            -3.0
+          ],
+          [
+            0.5,
+            -0.5,
+            0.0
+          ],
+          [
+            4.0,
+            1.5,
+            -4.0
+          ],
+          [
+            2.5,
+            -2.0,
+            3.5
+          ],
+          [
+            -4.0,
+            0.0,
+            4.0
+          ],
+          [
+            2.0,
+            -1.5,
+            -1.5
+          ],
+          [
+            -5.0,
+            4.5,
+            1.0
+          ]
+        ],
+        "labels": [
+          2,
+          2,
+          2,
+          4,
+          3,
+          2,
+          4,
+          2,
+          4
+        ],
+        "toClassify": [
+          0.0,
+          -1.5,
+          -1.5
+        ],
+        "k": 8
+      },
+      "expected": 2,
+      "actual": {
+        "prediction_1": 2,
+        "prediction_2": 2,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_043",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -4.0
+          ],
+          [
+            -0.5
+          ]
+        ],
+        "labels": [
+          4,
+          4
+        ],
+        "toClassify": [
+          3.5
+        ],
+        "k": 1
+      },
+      "expected": 4,
+      "actual": {
+        "prediction_1": 4,
+        "prediction_2": 4,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_044",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -2.5
+          ],
+          [
+            -1.5
+          ],
+          [
+            3.0
+          ],
+          [
+            -4.0
+          ],
+          [
+            -2.0
+          ],
+          [
+            -2.0
+          ],
+          [
+            -5.0
+          ],
+          [
+            -3.0
+          ],
+          [
+            -1.0
+          ]
+        ],
+        "labels": [
+          2,
+          3,
+          2,
+          3,
+          3,
+          4,
+          2,
+          1,
+          2
+        ],
+        "toClassify": [
+          4.0
+        ],
+        "k": 6
+      },
+      "expected": 2,
+      "actual": {
+        "prediction_1": 2,
+        "prediction_2": 2,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_045",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -2.5
+          ],
+          [
+            -2.0
+          ],
+          [
+            -5.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            4.5
+          ],
+          [
+            3.5
+          ],
+          [
+            -4.0
+          ],
+          [
+            3.5
+          ],
+          [
+            0.5
+          ],
+          [
+            -4.0
+          ]
+        ],
+        "labels": [
+          3,
+          3,
+          2,
+          4,
+          1,
+          1,
+          1,
+          2,
+          1,
+          2
+        ],
+        "toClassify": [
+          4.5
+        ],
+        "k": 3
+      },
+      "expected": 1,
+      "actual": {
+        "prediction_1": 1,
+        "prediction_2": 1,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_046",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -0.5,
+            -3.0,
+            3.0,
+            -2.5
+          ],
+          [
+            2.0,
+            0.5,
+            -2.0,
+            -3.0
+          ],
+          [
+            2.5,
+            -2.0,
+            -2.5,
+            1.0
+          ],
+          [
+            -0.5,
+            1.5,
+            -2.5,
+            0.0
+          ]
+        ],
+        "labels": [
+          4,
+          2,
+          3,
+          2
+        ],
+        "toClassify": [
+          1.0,
+          -1.5,
+          2.0,
+          -3.0
+        ],
+        "k": 4
+      },
+      "expected": 2,
+      "actual": {
+        "prediction_1": 2,
+        "prediction_2": 2,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_047",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -1.0,
+            -0.5,
+            3.5,
+            -4.5
+          ],
+          [
+            0.5,
+            -0.5,
+            3.0,
+            -3.0
+          ]
+        ],
+        "labels": [
+          4,
+          4
+        ],
+        "toClassify": [
+          -3.0,
+          2.0,
+          -5.0,
+          4.0
+        ],
+        "k": 1
+      },
+      "expected": 4,
+      "actual": {
+        "prediction_1": 4,
+        "prediction_2": 4,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_048",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            1.5,
+            -0.5
+          ],
+          [
+            2.5,
+            -2.0
+          ],
+          [
+            -1.0,
+            -4.0
+          ],
+          [
+            1.0,
+            -3.5
+          ],
+          [
+            5.0,
+            -2.0
+          ],
+          [
+            0.0,
+            -5.0
+          ]
+        ],
+        "labels": [
+          3,
+          1,
+          1,
+          2,
+          1,
+          4
+        ],
+        "toClassify": [
+          -5.0,
+          -4.5
+        ],
+        "k": 6
+      },
+      "expected": 1,
+      "actual": {
+        "prediction_1": 1,
+        "prediction_2": 1,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_049",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -2.0,
+            -1.0
+          ],
+          [
+            -5.0,
+            1.5
+          ],
+          [
+            -1.0,
+            4.0
+          ],
+          [
+            -5.0,
+            -4.5
+          ],
+          [
+            1.5,
+            3.5
+          ],
+          [
+            0.0,
+            3.0
+          ],
+          [
+            3.5,
+            4.5
+          ],
+          [
+            -4.5,
+            4.5
+          ],
+          [
+            4.0,
+            -3.5
+          ]
+        ],
+        "labels": [
+          2,
+          1,
+          4,
+          3,
+          3,
+          4,
+          1,
+          2,
+          2
+        ],
+        "toClassify": [
+          -1.5,
+          1.0
+        ],
+        "k": 5
+      },
+      "expected": 4,
+      "actual": {
+        "prediction_1": 4,
+        "prediction_2": 4,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_050",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -0.5,
+            5.0,
+            -1.5,
+            -3.0
+          ],
+          [
+            -0.5,
+            -3.0,
+            0.5,
+            4.5
+          ],
+          [
+            1.0,
+            0.5,
+            4.0,
+            -4.0
+          ],
+          [
+            0.5,
+            2.5,
+            -3.5,
+            -2.0
+          ],
+          [
+            -2.0,
+            -0.5,
+            0.0,
+            -0.5
+          ],
+          [
+            -1.0,
+            2.0,
+            -0.5,
+            5.0
+          ],
+          [
+            -4.0,
+            -1.0,
+            1.5,
+            1.0
+          ],
+          [
+            -5.0,
+            4.5,
+            0.5,
+            -4.5
+          ],
+          [
+            -1.5,
+            -4.5,
+            -0.5,
+            1.0
+          ],
+          [
+            2.0,
+            4.5,
+            4.5,
+            3.5
+          ],
+          [
+            2.0,
+            2.0,
+            -2.0,
+            2.0
+          ],
+          [
+            -1.5,
+            4.0,
+            2.0,
+            -4.5
+          ]
+        ],
+        "labels": [
+          2,
+          2,
+          2,
+          2,
+          1,
+          1,
+          1,
+          4,
+          4,
+          1,
+          3,
+          1
+        ],
+        "toClassify": [
+          -1.0,
+          -1.5,
+          5.0,
+          -1.0
+        ],
+        "k": 10
+      },
+      "expected": 1,
+      "actual": {
+        "prediction_1": 1,
+        "prediction_2": 1,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_051",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            2.5,
+            1.0,
+            0.0,
+            4.0
+          ],
+          [
+            5.0,
+            -3.5,
+            0.5,
+            -3.0
+          ],
+          [
+            -1.0,
+            2.0,
+            -1.0,
+            2.5
+          ],
+          [
+            -1.5,
+            1.0,
+            1.5,
+            0.5
+          ],
+          [
+            -4.5,
+            0.5,
+            -3.0,
+            4.5
+          ],
+          [
+            2.5,
+            2.5,
+            2.5,
+            -4.5
+          ]
+        ],
+        "labels": [
+          1,
+          1,
+          1,
+          1,
+          2,
+          1
+        ],
+        "toClassify": [
+          -2.0,
+          2.0,
+          2.0,
+          4.5
+        ],
+        "k": 4
+      },
+      "expected": 1,
+      "actual": {
+        "prediction_1": 1,
+        "prediction_2": 1,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_052",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -3.0,
+            4.5
+          ],
+          [
+            2.5,
+            -4.5
+          ],
+          [
+            -0.5,
+            -4.5
+          ]
+        ],
+        "labels": [
+          4,
+          3,
+          1
+        ],
+        "toClassify": [
+          1.5,
+          -2.0
+        ],
+        "k": 3
+      },
+      "expected": 3,
+      "actual": {
+        "prediction_1": 3,
+        "prediction_2": 3,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_053",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -2.0,
+            2.5,
+            -0.5
+          ],
+          [
+            3.5,
+            4.0,
+            -3.0
+          ],
+          [
+            -2.0,
+            -4.5,
+            3.5
+          ],
+          [
+            1.0,
+            3.0,
+            1.0
+          ],
+          [
+            2.0,
+            4.0,
+            2.5
+          ],
+          [
+            -3.0,
+            4.5,
+            1.5
+          ],
+          [
+            -5.0,
+            3.0,
+            4.0
+          ],
+          [
+            -3.5,
+            0.5,
+            -1.5
+          ],
+          [
+            -5.0,
+            1.5,
+            1.0
+          ],
+          [
+            2.5,
+            0.5,
+            4.0
+          ],
+          [
+            1.0,
+            1.5,
+            2.5
+          ]
+        ],
+        "labels": [
+          4,
+          1,
+          2,
+          1,
+          3,
+          3,
+          1,
+          2,
+          3,
+          4,
+          4
+        ],
+        "toClassify": [
+          -3.0,
+          -4.5,
+          -4.0
+        ],
+        "k": 1
+      },
+      "expected": 2,
+      "actual": {
+        "prediction_1": 2,
+        "prediction_2": 2,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_054",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            3.5
+          ],
+          [
+            -3.0
+          ],
+          [
+            3.0
+          ],
+          [
+            3.5
+          ],
+          [
+            -3.0
+          ]
+        ],
+        "labels": [
+          3,
+          3,
+          3,
+          1,
+          3
+        ],
+        "toClassify": [
+          0.5
+        ],
+        "k": 3
+      },
+      "expected": 3,
+      "actual": {
+        "prediction_1": 3,
+        "prediction_2": 3,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_055",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            0.5,
+            5.0,
+            2.5
+          ],
+          [
+            4.0,
+            -1.5,
+            0.0
+          ],
+          [
+            -3.0,
+            0.0,
+            4.5
+          ],
+          [
+            -4.0,
+            5.0,
+            -3.0
+          ],
+          [
+            -1.0,
+            2.5,
+            0.0
+          ],
+          [
+            -2.5,
+            1.0,
+            3.0
+          ],
+          [
+            -3.0,
+            0.0,
+            5.0
+          ],
+          [
+            -5.0,
+            -0.5,
+            -3.0
+          ],
+          [
+            5.0,
+            -1.5,
+            -1.0
+          ]
+        ],
+        "labels": [
+          2,
+          4,
+          2,
+          3,
+          1,
+          1,
+          1,
+          1,
+          4
+        ],
+        "toClassify": [
+          4.5,
+          -0.5,
+          -1.5
+        ],
+        "k": 1
+      },
+      "expected": 4,
+      "actual": {
+        "prediction_1": 4,
+        "prediction_2": 4,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_056",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -5.0,
+            1.5
+          ]
+        ],
+        "labels": [
+          1
+        ],
+        "toClassify": [
+          1.5,
+          0.5
+        ],
+        "k": 1
+      },
+      "expected": 1,
+      "actual": {
+        "prediction_1": 1,
+        "prediction_2": 1,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_057",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            1.5,
+            5.0
+          ],
+          [
+            3.5,
+            1.0
+          ],
+          [
+            1.5,
+            0.0
+          ],
+          [
+            -2.5,
+            0.0
+          ],
+          [
+            1.5,
+            2.0
+          ]
+        ],
+        "labels": [
+          4,
+          1,
+          2,
+          2,
+          2
+        ],
+        "toClassify": [
+          1.0,
+          5.0
+        ],
+        "k": 4
+      },
+      "expected": 2,
+      "actual": {
+        "prediction_1": 2,
+        "prediction_2": 2,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_058",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -2.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -4.5
+          ],
+          [
+            3.0
+          ],
+          [
+            -3.5
+          ]
+        ],
+        "labels": [
+          3,
+          2,
+          4,
+          4,
+          2,
+          2
+        ],
+        "toClassify": [
+          0.0
+        ],
+        "k": 3
+      },
+      "expected": 2,
+      "actual": {
+        "prediction_1": 2,
+        "prediction_2": 2,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_059",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            1.5,
+            -4.5,
+            -3.5
+          ],
+          [
+            3.5,
+            4.0,
+            -4.0
+          ],
+          [
+            -5.0,
+            -1.0,
+            3.5
+          ],
+          [
+            -3.0,
+            -0.5,
+            3.0
+          ],
+          [
+            1.0,
+            3.5,
+            -2.5
+          ],
+          [
+            3.5,
+            0.0,
+            3.5
+          ]
+        ],
+        "labels": [
+          2,
+          1,
+          1,
+          1,
+          1,
+          2
+        ],
+        "toClassify": [
+          5.0,
+          -1.5,
+          0.5
+        ],
+        "k": 5
+      },
+      "expected": 1,
+      "actual": {
+        "prediction_1": 1,
+        "prediction_2": 1,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_060",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            3.0,
+            -1.5,
+            0.0
+          ],
+          [
+            -4.5,
+            2.5,
+            -3.0
+          ],
+          [
+            1.5,
+            -2.0,
+            -5.0
+          ],
+          [
+            -4.0,
+            -5.0,
+            -3.0
+          ],
+          [
+            -5.0,
+            0.5,
+            -2.5
+          ],
+          [
+            -0.5,
+            0.0,
+            4.0
+          ]
+        ],
+        "labels": [
+          4,
+          4,
+          3,
+          3,
+          4,
+          1
+        ],
+        "toClassify": [
+          -5.0,
+          3.5,
+          2.0
+        ],
+        "k": 4
+      },
+      "expected": 4,
+      "actual": {
+        "prediction_1": 4,
+        "prediction_2": 4,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_061",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            4.5
+          ],
+          [
+            -2.5
+          ],
+          [
+            5.0
+          ],
+          [
+            4.0
+          ],
+          [
+            4.5
+          ],
+          [
+            -3.0
+          ],
+          [
+            -1.5
+          ],
+          [
+            1.5
+          ],
+          [
+            4.5
+          ],
+          [
+            -4.0
+          ],
+          [
+            -1.5
+          ],
+          [
+            4.0
+          ]
+        ],
+        "labels": [
+          4,
+          1,
+          1,
+          1,
+          4,
+          1,
+          2,
+          3,
+          4,
+          1,
+          3,
+          4
+        ],
+        "toClassify": [
+          -3.0
+        ],
+        "k": 5
+      },
+      "expected": 1,
+      "actual": {
+        "prediction_1": 1,
+        "prediction_2": 1,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_062",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            2.0,
+            -4.0,
+            -2.0,
+            -0.5
+          ],
+          [
+            0.5,
+            -3.0,
+            -2.0,
+            3.0
+          ],
+          [
+            4.0,
+            -1.0,
+            2.5,
+            -3.0
+          ],
+          [
+            1.5,
+            -4.5,
+            0.0,
+            0.5
+          ],
+          [
+            -3.0,
+            -3.5,
+            -1.5,
+            -2.5
+          ],
+          [
+            0.0,
+            -0.5,
+            2.5,
+            -4.5
+          ],
+          [
+            3.5,
+            0.5,
+            4.0,
+            -3.5
+          ],
+          [
+            -3.0,
+            -4.5,
+            3.0,
+            0.0
+          ],
+          [
+            3.0,
+            4.0,
+            -1.0,
+            2.0
+          ],
+          [
+            1.0,
+            0.5,
+            -0.5,
+            -5.0
+          ],
+          [
+            2.5,
+            -0.5,
+            -3.0,
+            2.0
+          ],
+          [
+            2.0,
+            5.0,
+            2.0,
+            0.5
+          ]
+        ],
+        "labels": [
+          4,
+          2,
+          3,
+          1,
+          3,
+          1,
+          2,
+          4,
+          3,
+          2,
+          2,
+          2
+        ],
+        "toClassify": [
+          2.5,
+          3.0,
+          -1.5,
+          2.5
+        ],
+        "k": 6
+      },
+      "expected": 2,
+      "actual": {
+        "prediction_1": 2,
+        "prediction_2": 2,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_063",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            0.0
+          ],
+          [
+            -5.0
+          ],
+          [
+            2.0
+          ],
+          [
+            4.5
+          ],
+          [
+            -2.0
+          ],
+          [
+            1.0
+          ],
+          [
+            5.0
+          ],
+          [
+            -3.5
+          ],
+          [
+            -2.5
+          ],
+          [
+            -4.5
+          ],
+          [
+            2.0
+          ],
+          [
+            -2.0
+          ]
+        ],
+        "labels": [
+          1,
+          3,
+          1,
+          4,
+          1,
+          1,
+          3,
+          4,
+          1,
+          1,
+          3,
+          4
+        ],
+        "toClassify": [
+          2.0
+        ],
+        "k": 3
+      },
+      "expected": 1,
+      "actual": {
+        "prediction_1": 1,
+        "prediction_2": 1,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_064",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            0.5,
+            -4.0,
+            5.0
+          ],
+          [
+            3.5,
+            -3.0,
+            4.5
+          ],
+          [
+            4.0,
+            -1.0,
+            3.0
+          ],
+          [
+            2.0,
+            0.0,
+            -4.0
+          ],
+          [
+            -0.5,
+            -3.5,
+            -5.0
+          ],
+          [
+            4.5,
+            -2.0,
+            -3.0
+          ],
+          [
+            4.5,
+            5.0,
+            -1.0
+          ]
+        ],
+        "labels": [
+          2,
+          4,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "toClassify": [
+          3.5,
+          2.0,
+          2.0
+        ],
+        "k": 7
+      },
+      "expected": 2,
+      "actual": {
+        "prediction_1": 2,
+        "prediction_2": 2,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_065",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            0.5
+          ],
+          [
+            -3.5
+          ],
+          [
+            -4.0
+          ],
+          [
+            -2.5
+          ],
+          [
+            0.5
+          ],
+          [
+            3.5
+          ],
+          [
+            -5.0
+          ],
+          [
+            3.0
+          ]
+        ],
+        "labels": [
+          2,
+          3,
+          3,
+          1,
+          1,
+          3,
+          2,
+          1
+        ],
+        "toClassify": [
+          -1.0
+        ],
+        "k": 6
+      },
+      "expected": 1,
+      "actual": {
+        "prediction_1": 1,
+        "prediction_2": 1,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_066",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            1.0,
+            3.5,
+            1.0
+          ]
+        ],
+        "labels": [
+          3
+        ],
+        "toClassify": [
+          -3.5,
+          -3.0,
+          1.5
+        ],
+        "k": 1
+      },
+      "expected": 3,
+      "actual": {
+        "prediction_1": 3,
+        "prediction_2": 3,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_067",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -2.5,
+            0.0,
+            0.0,
+            2.5
+          ],
+          [
+            0.0,
+            -5.0,
+            1.0,
+            -2.5
+          ]
+        ],
+        "labels": [
+          1,
+          1
+        ],
+        "toClassify": [
+          3.5,
+          4.0,
+          -5.0,
+          2.5
+        ],
+        "k": 2
+      },
+      "expected": 1,
+      "actual": {
+        "prediction_1": 1,
+        "prediction_2": 1,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_068",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            3.5,
+            5.0,
+            -3.0
+          ],
+          [
+            1.0,
+            3.0,
+            -3.5
+          ],
+          [
+            -5.0,
+            0.5,
+            -3.5
+          ],
+          [
+            -2.0,
+            -0.5,
+            1.5
+          ],
+          [
+            -2.0,
+            5.0,
+            -3.5
+          ],
+          [
+            3.5,
+            -4.0,
+            2.5
+          ],
+          [
+            3.5,
+            2.5,
+            3.5
+          ],
+          [
+            -2.5,
+            4.0,
+            3.5
+          ]
+        ],
+        "labels": [
+          3,
+          3,
+          1,
+          1,
+          2,
+          4,
+          4,
+          4
+        ],
+        "toClassify": [
+          -3.5,
+          -3.0,
+          -2.5
+        ],
+        "k": 5
+      },
+      "expected": 1,
+      "actual": {
+        "prediction_1": 1,
+        "prediction_2": 1,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_069",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -2.5,
+            3.5,
+            -1.0
+          ],
+          [
+            2.0,
+            0.5,
+            0.5
+          ],
+          [
+            -2.5,
+            1.5,
+            1.0
+          ],
+          [
+            2.5,
+            0.5,
+            -1.5
+          ]
+        ],
+        "labels": [
+          2,
+          1,
+          1,
+          3
+        ],
+        "toClassify": [
+          0.0,
+          -3.0,
+          -2.5
+        ],
+        "k": 4
+      },
+      "expected": 1,
+      "actual": {
+        "prediction_1": 1,
+        "prediction_2": 1,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_070",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -1.0,
+            2.0
+          ],
+          [
+            -3.0,
+            -3.0
+          ],
+          [
+            4.0,
+            0.5
+          ],
+          [
+            -3.0,
+            5.0
+          ],
+          [
+            -2.0,
+            1.5
+          ],
+          [
+            5.0,
+            -0.5
+          ],
+          [
+            -4.0,
+            -4.5
+          ]
+        ],
+        "labels": [
+          1,
+          1,
+          1,
+          1,
+          4,
+          3,
+          2
+        ],
+        "toClassify": [
+          -3.0,
+          -2.5
+        ],
+        "k": 7
+      },
+      "expected": 1,
+      "actual": {
+        "prediction_1": 1,
+        "prediction_2": 1,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_071",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            1.5,
+            3.0
+          ]
+        ],
+        "labels": [
+          3
+        ],
+        "toClassify": [
+          -2.0,
+          -2.0
+        ],
+        "k": 1
+      },
+      "expected": 3,
+      "actual": {
+        "prediction_1": 3,
+        "prediction_2": 3,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_072",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -5.0,
+            1.0,
+            4.5,
+            1.0
+          ],
+          [
+            -3.0,
+            -1.5,
+            -5.0,
+            -5.0
+          ],
+          [
+            3.5,
+            4.5,
+            2.5,
+            -0.5
+          ]
+        ],
+        "labels": [
+          4,
+          2,
+          2
+        ],
+        "toClassify": [
+          3.0,
+          -1.5,
+          -2.0,
+          -2.0
+        ],
+        "k": 3
+      },
+      "expected": 2,
+      "actual": {
+        "prediction_1": 2,
+        "prediction_2": 2,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_073",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -3.5
+          ],
+          [
+            -4.5
+          ],
+          [
+            4.5
+          ],
+          [
+            -2.5
+          ],
+          [
+            1.5
+          ],
+          [
+            1.5
+          ],
+          [
+            3.5
+          ]
+        ],
+        "labels": [
+          3,
+          1,
+          3,
+          2,
+          2,
+          1,
+          3
+        ],
+        "toClassify": [
+          -4.5
+        ],
+        "k": 3
+      },
+      "expected": 1,
+      "actual": {
+        "prediction_1": 1,
+        "prediction_2": 1,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_074",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            1.0
+          ],
+          [
+            -2.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            -0.5
+          ],
+          [
+            0.0
+          ],
+          [
+            3.0
+          ],
+          [
+            0.5
+          ],
+          [
+            3.5
+          ],
+          [
+            4.5
+          ],
+          [
+            -1.5
+          ]
+        ],
+        "labels": [
+          2,
+          1,
+          4,
+          1,
+          4,
+          1,
+          2,
+          1,
+          1,
+          1,
+          2
+        ],
+        "toClassify": [
+          -3.5
+        ],
+        "k": 6
+      },
+      "expected": 1,
+      "actual": {
+        "prediction_1": 1,
+        "prediction_2": 1,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_075",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            2.5,
+            1.0,
+            -0.5
+          ],
+          [
+            1.5,
+            1.0,
+            -3.5
+          ],
+          [
+            0.5,
+            3.5,
+            -5.0
+          ],
+          [
+            0.0,
+            -2.5,
+            1.0
+          ]
+        ],
+        "labels": [
+          2,
+          2,
+          4,
+          3
+        ],
+        "toClassify": [
+          4.5,
+          0.0,
+          0.0
+        ],
+        "k": 3
+      },
+      "expected": 2,
+      "actual": {
+        "prediction_1": 2,
+        "prediction_2": 2,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_076",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            0.0
+          ],
+          [
+            4.0
+          ],
+          [
+            -5.0
+          ]
+        ],
+        "labels": [
+          4,
+          3,
+          1
+        ],
+        "toClassify": [
+          3.5
+        ],
+        "k": 1
+      },
+      "expected": 3,
+      "actual": {
+        "prediction_1": 3,
+        "prediction_2": 3,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_077",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            1.5,
+            4.0,
+            -1.5
+          ],
+          [
+            4.5,
+            0.0,
+            -2.5
+          ],
+          [
+            -1.5,
+            -2.0,
+            -1.0
+          ],
+          [
+            2.0,
+            -2.5,
+            -0.5
+          ],
+          [
+            -1.5,
+            -3.0,
+            1.0
+          ]
+        ],
+        "labels": [
+          3,
+          4,
+          4,
+          1,
+          2
+        ],
+        "toClassify": [
+          -2.5,
+          -4.5,
+          3.5
+        ],
+        "k": 4
+      },
+      "expected": 4,
+      "actual": {
+        "prediction_1": 4,
+        "prediction_2": 4,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_078",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -2.0
+          ],
+          [
+            4.5
+          ],
+          [
+            -4.0
+          ]
+        ],
+        "labels": [
+          4,
+          4,
+          3
+        ],
+        "toClassify": [
+          -4.5
+        ],
+        "k": 1
+      },
+      "expected": 3,
+      "actual": {
+        "prediction_1": 3,
+        "prediction_2": 3,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_079",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -0.5,
+            1.0
+          ],
+          [
+            -1.0,
+            2.5
+          ],
+          [
+            1.0,
+            3.0
+          ],
+          [
+            3.5,
+            -2.0
+          ],
+          [
+            -1.5,
+            -3.5
+          ],
+          [
+            1.0,
+            2.5
+          ],
+          [
+            -4.0,
+            -4.0
+          ],
+          [
+            0.5,
+            -3.5
+          ],
+          [
+            1.5,
+            1.0
+          ]
+        ],
+        "labels": [
+          3,
+          4,
+          2,
+          3,
+          3,
+          4,
+          3,
+          2,
+          2
+        ],
+        "toClassify": [
+          0.0,
+          3.5
+        ],
+        "k": 9
+      },
+      "expected": 3,
+      "actual": {
+        "prediction_1": 3,
+        "prediction_2": 3,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_080",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            0.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            3.0
+          ],
+          [
+            -4.0
+          ],
+          [
+            1.0
+          ],
+          [
+            -0.5
+          ]
+        ],
+        "labels": [
+          3,
+          3,
+          3,
+          4,
+          4,
+          4
+        ],
+        "toClassify": [
+          3.5
+        ],
+        "k": 6
+      },
+      "expected": 3,
+      "actual": {
+        "prediction_1": 3,
+        "prediction_2": 3,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_081",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -3.0
+          ],
+          [
+            -4.5
+          ],
+          [
+            1.5
+          ]
+        ],
+        "labels": [
+          3,
+          3,
+          4
+        ],
+        "toClassify": [
+          -4.0
+        ],
+        "k": 1
+      },
+      "expected": 3,
+      "actual": {
+        "prediction_1": 3,
+        "prediction_2": 3,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_082",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            4.5
+          ],
+          [
+            1.0
+          ],
+          [
+            2.0
+          ],
+          [
+            -1.5
+          ]
+        ],
+        "labels": [
+          1,
+          3,
+          3,
+          1
+        ],
+        "toClassify": [
+          -1.0
+        ],
+        "k": 2
+      },
+      "expected": 1,
+      "actual": {
+        "prediction_1": 1,
+        "prediction_2": 1,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_083",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            1.0,
+            1.5,
+            3.0
+          ],
+          [
+            2.5,
+            -4.0,
+            3.0
+          ],
+          [
+            -2.0,
+            -5.0,
+            1.5
+          ],
+          [
+            -3.5,
+            4.0,
+            -1.0
+          ],
+          [
+            1.5,
+            -3.0,
+            -4.5
+          ],
+          [
+            4.0,
+            -2.5,
+            1.5
+          ],
+          [
+            -0.5,
+            -2.0,
+            -0.5
+          ],
+          [
+            1.0,
+            -4.0,
+            4.0
+          ]
+        ],
+        "labels": [
+          2,
+          3,
+          1,
+          2,
+          2,
+          2,
+          1,
+          4
+        ],
+        "toClassify": [
+          1.0,
+          -1.0,
+          -1.5
+        ],
+        "k": 3
+      },
+      "expected": 2,
+      "actual": {
+        "prediction_1": 2,
+        "prediction_2": 2,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_084",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -1.0,
+            -1.5,
+            -5.0,
+            -5.0
+          ],
+          [
+            -1.0,
+            -1.0,
+            4.5,
+            1.5
+          ],
+          [
+            -0.5,
+            -1.5,
+            -1.0,
+            -4.0
+          ],
+          [
+            4.5,
+            -4.0,
+            3.0,
+            -2.0
+          ],
+          [
+            1.0,
+            1.5,
+            -4.0,
+            5.0
+          ]
+        ],
+        "labels": [
+          1,
+          2,
+          4,
+          3,
+          3
+        ],
+        "toClassify": [
+          -1.0,
+          2.5,
+          -2.0,
+          -1.5
+        ],
+        "k": 1
+      },
+      "expected": 4,
+      "actual": {
+        "prediction_1": 4,
+        "prediction_2": 4,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_085",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -2.0,
+            2.0
+          ],
+          [
+            2.5,
+            4.0
+          ],
+          [
+            3.0,
+            -2.5
+          ],
+          [
+            0.5,
+            1.0
+          ],
+          [
+            1.5,
+            2.5
+          ],
+          [
+            -2.5,
+            0.5
+          ]
+        ],
+        "labels": [
+          1,
+          1,
+          2,
+          3,
+          4,
+          1
+        ],
+        "toClassify": [
+          4.5,
+          1.5
+        ],
+        "k": 5
+      },
+      "expected": 1,
+      "actual": {
+        "prediction_1": 1,
+        "prediction_2": 1,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_086",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            0.0,
+            -3.5,
+            -0.5
+          ],
+          [
+            -4.5,
+            1.5,
+            2.0
+          ],
+          [
+            1.0,
+            0.5,
+            -2.5
+          ],
+          [
+            0.5,
+            -2.5,
+            5.0
+          ]
+        ],
+        "labels": [
+          3,
+          1,
+          2,
+          2
+        ],
+        "toClassify": [
+          4.5,
+          -0.5,
+          -2.0
+        ],
+        "k": 1
+      },
+      "expected": 2,
+      "actual": {
+        "prediction_1": 2,
+        "prediction_2": 2,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_087",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -1.5,
+            -2.0,
+            3.0
+          ],
+          [
+            3.5,
+            3.0,
+            -0.5
+          ],
+          [
+            -2.5,
+            1.0,
+            -1.5
+          ],
+          [
+            1.5,
+            2.5,
+            0.0
+          ],
+          [
+            -4.0,
+            -0.5,
+            -1.5
+          ],
+          [
+            -4.0,
+            -1.0,
+            -2.0
+          ],
+          [
+            3.0,
+            2.0,
+            4.0
+          ],
+          [
+            -3.0,
+            -1.0,
+            -1.5
+          ]
+        ],
+        "labels": [
+          1,
+          4,
+          4,
+          2,
+          3,
+          3,
+          4,
+          4
+        ],
+        "toClassify": [
+          -3.5,
+          -1.5,
+          -4.0
+        ],
+        "k": 2
+      },
+      "expected": 3,
+      "actual": {
+        "prediction_1": 3,
+        "prediction_2": 3,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_088",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -5.0,
+            2.5
+          ],
+          [
+            -2.0,
+            1.0
+          ],
+          [
+            -3.5,
+            3.5
+          ],
+          [
+            1.5,
+            5.0
+          ],
+          [
+            -4.0,
+            1.0
+          ],
+          [
+            3.5,
+            -2.0
+          ],
+          [
+            3.0,
+            4.0
+          ],
+          [
+            4.5,
+            -1.0
+          ],
+          [
+            5.0,
+            1.5
+          ],
+          [
+            1.0,
+            3.0
+          ],
+          [
+            0.5,
+            -0.5
+          ],
+          [
+            -3.5,
+            1.0
+          ]
+        ],
+        "labels": [
+          4,
+          1,
+          2,
+          2,
+          1,
+          1,
+          3,
+          2,
+          4,
+          2,
+          4,
+          2
+        ],
+        "toClassify": [
+          -1.0,
+          -4.0
+        ],
+        "k": 1
+      },
+      "expected": 4,
+      "actual": {
+        "prediction_1": 4,
+        "prediction_2": 4,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_089",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            1.5
+          ],
+          [
+            -3.5
+          ],
+          [
+            -1.0
+          ],
+          [
+            -3.0
+          ],
+          [
+            -4.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.5
+          ]
+        ],
+        "labels": [
+          1,
+          4,
+          4,
+          3,
+          2,
+          1,
+          1
+        ],
+        "toClassify": [
+          1.0
+        ],
+        "k": 2
+      },
+      "expected": 1,
+      "actual": {
+        "prediction_1": 1,
+        "prediction_2": 1,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_090",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            3.5,
+            -1.5,
+            -1.0
+          ],
+          [
+            -4.0,
+            2.0,
+            -3.0
+          ],
+          [
+            -1.0,
+            0.5,
+            -2.0
+          ],
+          [
+            -0.5,
+            2.5,
+            5.0
+          ],
+          [
+            5.0,
+            3.5,
+            3.0
+          ],
+          [
+            -5.0,
+            4.5,
+            -5.0
+          ],
+          [
+            -4.5,
+            5.0,
+            -1.0
+          ],
+          [
+            0.5,
+            -3.5,
+            -1.0
+          ],
+          [
+            -3.5,
+            3.0,
+            5.0
+          ],
+          [
+            -2.5,
+            0.0,
+            -4.0
+          ],
+          [
+            3.0,
+            -3.0,
+            1.5
+          ],
+          [
+            -2.0,
+            3.0,
+            -1.5
+          ]
+        ],
+        "labels": [
+          2,
+          2,
+          2,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          3
+        ],
+        "toClassify": [
+          4.5,
+          -0.5,
+          -0.5
+        ],
+        "k": 8
+      },
+      "expected": 3,
+      "actual": {
+        "prediction_1": 3,
+        "prediction_2": 3,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_091",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -4.0,
+            3.0,
+            -3.5,
+            -5.0
+          ],
+          [
+            2.0,
+            -1.0,
+            -3.5,
+            -0.5
+          ],
+          [
+            -2.5,
+            -0.5,
+            -2.0,
+            3.5
+          ],
+          [
+            -1.5,
+            -3.5,
+            2.5,
+            -4.0
+          ],
+          [
+            3.0,
+            4.5,
+            -0.5,
+            0.5
+          ],
+          [
+            -4.0,
+            -3.5,
+            -5.0,
+            2.0
+          ],
+          [
+            -3.5,
+            -5.0,
+            -4.0,
+            -1.5
+          ]
+        ],
+        "labels": [
+          3,
+          1,
+          2,
+          3,
+          2,
+          3,
+          3
+        ],
+        "toClassify": [
+          4.0,
+          -2.5,
+          4.5,
+          2.0
+        ],
+        "k": 6
+      },
+      "expected": 3,
+      "actual": {
+        "prediction_1": 3,
+        "prediction_2": 3,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_092",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -3.0,
+            -1.0,
+            -2.0,
+            -4.5
+          ],
+          [
+            -5.0,
+            3.5,
+            5.0,
+            2.5
+          ],
+          [
+            4.5,
+            -3.0,
+            3.5,
+            -0.5
+          ],
+          [
+            2.0,
+            1.0,
+            2.5,
+            0.5
+          ],
+          [
+            -2.0,
+            2.0,
+            -1.5,
+            -2.5
+          ],
+          [
+            0.0,
+            -0.5,
+            -5.0,
+            -1.0
+          ],
+          [
+            -4.0,
+            -2.5,
+            4.5,
+            -1.0
+          ],
+          [
+            4.0,
+            1.5,
+            -4.0,
+            3.5
+          ],
+          [
+            3.0,
+            -0.5,
+            -4.5,
+            -1.0
+          ],
+          [
+            -4.0,
+            -5.0,
+            3.5,
+            0.5
+          ]
+        ],
+        "labels": [
+          3,
+          2,
+          3,
+          2,
+          1,
+          3,
+          4,
+          3,
+          2,
+          2
+        ],
+        "toClassify": [
+          -5.0,
+          3.5,
+          0.5,
+          4.0
+        ],
+        "k": 9
+      },
+      "expected": 2,
+      "actual": {
+        "prediction_1": 2,
+        "prediction_2": 2,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_093",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -3.5,
+            4.5
+          ],
+          [
+            5.0,
+            -0.5
+          ],
+          [
+            2.0,
+            -3.0
+          ],
+          [
+            5.0,
+            -4.5
+          ],
+          [
+            4.5,
+            -4.0
+          ]
+        ],
+        "labels": [
+          1,
+          1,
+          1,
+          1,
+          4
+        ],
+        "toClassify": [
+          3.0,
+          3.0
+        ],
+        "k": 5
+      },
+      "expected": 1,
+      "actual": {
+        "prediction_1": 1,
+        "prediction_2": 1,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_094",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            4.5,
+            3.0,
+            -2.0
+          ],
+          [
+            -4.5,
+            -0.5,
+            -2.0
+          ],
+          [
+            -3.5,
+            0.5,
+            -1.0
+          ],
+          [
+            4.0,
+            2.5,
+            -0.5
+          ],
+          [
+            -3.0,
+            -4.5,
+            3.5
+          ],
+          [
+            3.0,
+            -4.0,
+            3.0
+          ],
+          [
+            0.5,
+            5.0,
+            -0.5
+          ]
+        ],
+        "labels": [
+          3,
+          3,
+          1,
+          4,
+          2,
+          4,
+          3
+        ],
+        "toClassify": [
+          -3.5,
+          -0.5,
+          -4.0
+        ],
+        "k": 3
+      },
+      "expected": 3,
+      "actual": {
+        "prediction_1": 3,
+        "prediction_2": 3,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_095",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -3.5,
+            -5.0,
+            3.0
+          ],
+          [
+            3.0,
+            0.5,
+            5.0
+          ],
+          [
+            3.5,
+            -4.5,
+            -2.5
+          ],
+          [
+            2.0,
+            -3.0,
+            5.0
+          ],
+          [
+            2.0,
+            -3.5,
+            -1.5
+          ],
+          [
+            2.0,
+            -3.5,
+            -1.5
+          ]
+        ],
+        "labels": [
+          2,
+          1,
+          4,
+          4,
+          3,
+          4
+        ],
+        "toClassify": [
+          3.5,
+          3.0,
+          -0.5
+        ],
+        "k": 3
+      },
+      "expected": 1,
+      "actual": {
+        "prediction_1": 1,
+        "prediction_2": 1,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_096",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            4.0,
+            -0.5,
+            2.0
+          ],
+          [
+            4.5,
+            -2.5,
+            5.0
+          ],
+          [
+            1.0,
+            -3.0,
+            2.0
+          ],
+          [
+            -5.0,
+            0.0,
+            2.0
+          ],
+          [
+            -1.5,
+            5.0,
+            -5.0
+          ],
+          [
+            -3.0,
+            3.5,
+            0.5
+          ],
+          [
+            4.0,
+            2.0,
+            3.5
+          ],
+          [
+            1.5,
+            -0.5,
+            -1.0
+          ],
+          [
+            4.0,
+            2.5,
+            1.5
+          ]
+        ],
+        "labels": [
+          1,
+          4,
+          3,
+          4,
+          4,
+          1,
+          4,
+          2,
+          4
+        ],
+        "toClassify": [
+          -2.5,
+          0.0,
+          4.5
+        ],
+        "k": 5
+      },
+      "expected": 4,
+      "actual": {
+        "prediction_1": 4,
+        "prediction_2": 4,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_097",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            5.0
+          ],
+          [
+            0.5
+          ],
+          [
+            4.0
+          ],
+          [
+            -1.5
+          ],
+          [
+            0.0
+          ],
+          [
+            0.5
+          ],
+          [
+            2.5
+          ],
+          [
+            2.0
+          ],
+          [
+            -1.0
+          ]
+        ],
+        "labels": [
+          2,
+          4,
+          2,
+          3,
+          3,
+          4,
+          4,
+          3,
+          4
+        ],
+        "toClassify": [
+          -3.0
+        ],
+        "k": 1
+      },
+      "expected": 3,
+      "actual": {
+        "prediction_1": 3,
+        "prediction_2": 3,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_098",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -2.5
+          ],
+          [
+            2.0
+          ]
+        ],
+        "labels": [
+          3,
+          3
+        ],
+        "toClassify": [
+          0.5
+        ],
+        "k": 1
+      },
+      "expected": 3,
+      "actual": {
+        "prediction_1": 3,
+        "prediction_2": 3,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_099",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            3.5,
+            1.5
+          ],
+          [
+            -0.5,
+            1.0
+          ],
+          [
+            2.0,
+            -5.0
+          ],
+          [
+            2.0,
+            2.0
+          ],
+          [
+            4.5,
+            -1.5
+          ],
+          [
+            -1.5,
+            -5.0
+          ],
+          [
+            4.0,
+            -1.0
+          ],
+          [
+            -3.0,
+            2.5
+          ],
+          [
+            4.5,
+            1.5
+          ],
+          [
+            1.5,
+            5.0
+          ]
+        ],
+        "labels": [
+          2,
+          4,
+          1,
+          3,
+          3,
+          4,
+          2,
+          1,
+          2,
+          2
+        ],
+        "toClassify": [
+          -2.0,
+          -4.0
+        ],
+        "k": 6
+      },
+      "expected": 4,
+      "actual": {
+        "prediction_1": 4,
+        "prediction_2": 4,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_100",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            1.0,
+            -3.5
+          ],
+          [
+            -4.0,
+            0.0
+          ],
+          [
+            3.5,
+            0.5
+          ]
+        ],
+        "labels": [
+          3,
+          2,
+          4
+        ],
+        "toClassify": [
+          -1.0,
+          4.0
+        ],
+        "k": 2
+      },
+      "expected": 2,
+      "actual": {
+        "prediction_1": 2,
+        "prediction_2": 2,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_101",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            4.0,
+            2.5
+          ],
+          [
+            -2.5,
+            -1.5
+          ],
+          [
+            2.5,
+            -2.5
+          ],
+          [
+            0.0,
+            3.0
+          ],
+          [
+            -1.0,
+            -2.5
+          ],
+          [
+            3.5,
+            -3.0
+          ]
+        ],
+        "labels": [
+          2,
+          3,
+          3,
+          4,
+          3,
+          4
+        ],
+        "toClassify": [
+          2.5,
+          -2.5
+        ],
+        "k": 1
+      },
+      "expected": 3,
+      "actual": {
+        "prediction_1": 3,
+        "prediction_2": 3,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_102",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            0.0,
+            3.5
+          ],
+          [
+            0.0,
+            -5.0
+          ],
+          [
+            1.5,
+            -3.5
+          ],
+          [
+            2.0,
+            -2.5
+          ],
+          [
+            5.0,
+            4.5
+          ]
+        ],
+        "labels": [
+          4,
+          4,
+          2,
+          3,
+          1
+        ],
+        "toClassify": [
+          -0.5,
+          -1.5
+        ],
+        "k": 5
+      },
+      "expected": 4,
+      "actual": {
+        "prediction_1": 4,
+        "prediction_2": 4,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_103",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            1.0
+          ],
+          [
+            0.0
+          ],
+          [
+            -1.5
+          ],
+          [
+            -0.5
+          ],
+          [
+            -1.5
+          ],
+          [
+            -3.5
+          ],
+          [
+            1.5
+          ],
+          [
+            -0.5
+          ],
+          [
+            0.0
+          ],
+          [
+            0.5
+          ],
+          [
+            -4.0
+          ],
+          [
+            1.0
+          ]
+        ],
+        "labels": [
+          2,
+          3,
+          3,
+          3,
+          1,
+          2,
+          1,
+          2,
+          3,
+          1,
+          2,
+          3
+        ],
+        "toClassify": [
+          -1.5
+        ],
+        "k": 9
+      },
+      "expected": 3,
+      "actual": {
+        "prediction_1": 3,
+        "prediction_2": 3,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_104",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            5.0
+          ],
+          [
+            -2.5
+          ],
+          [
+            4.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            5.0
+          ]
+        ],
+        "labels": [
+          4,
+          1,
+          2,
+          2,
+          1
+        ],
+        "toClassify": [
+          -2.0
+        ],
+        "k": 4
+      },
+      "expected": 2,
+      "actual": {
+        "prediction_1": 2,
+        "prediction_2": 2,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_105",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -5.0,
+            3.5,
+            5.0,
+            3.0
+          ],
+          [
+            -4.0,
+            4.0,
+            5.0,
+            2.0
+          ],
+          [
+            5.0,
+            -1.0,
+            3.5,
+            4.0
+          ],
+          [
+            -0.5,
+            3.5,
+            0.0,
+            5.0
+          ],
+          [
+            -4.0,
+            2.5,
+            2.5,
+            3.5
+          ],
+          [
+            -1.0,
+            3.0,
+            -1.5,
+            -1.5
+          ],
+          [
+            -1.5,
+            0.5,
+            1.0,
+            -2.0
+          ],
+          [
+            5.0,
+            -3.0,
+            -5.0,
+            2.0
+          ],
+          [
+            0.5,
+            1.0,
+            1.5,
+            -5.0
+          ],
+          [
+            -4.0,
+            -3.5,
+            2.0,
+            -5.0
+          ],
+          [
+            1.5,
+            0.0,
+            -2.5,
+            4.0
+          ],
+          [
+            -3.0,
+            2.5,
+            0.5,
+            1.5
+          ]
+        ],
+        "labels": [
+          1,
+          2,
+          1,
+          1,
+          3,
+          2,
+          4,
+          2,
+          3,
+          1,
+          3,
+          1
+        ],
+        "toClassify": [
+          3.5,
+          4.0,
+          1.0,
+          -5.0
+        ],
+        "k": 6
+      },
+      "expected": 3,
+      "actual": {
+        "prediction_1": 3,
+        "prediction_2": 3,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_106",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            1.5,
+            0.0
+          ],
+          [
+            3.0,
+            4.5
+          ],
+          [
+            -2.5,
+            -1.5
+          ],
+          [
+            -1.5,
+            5.0
+          ],
+          [
+            -2.0,
+            3.0
+          ],
+          [
+            0.0,
+            -0.5
+          ],
+          [
+            2.5,
+            -1.0
+          ],
+          [
+            1.0,
+            3.5
+          ],
+          [
+            -3.5,
+            1.5
+          ]
+        ],
+        "labels": [
+          1,
+          4,
+          2,
+          2,
+          1,
+          2,
+          4,
+          1,
+          4
+        ],
+        "toClassify": [
+          1.0,
+          -2.0
+        ],
+        "k": 7
+      },
+      "expected": 1,
+      "actual": {
+        "prediction_1": 1,
+        "prediction_2": 1,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_107",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -4.5,
+            -0.5,
+            0.5
+          ],
+          [
+            4.0,
+            -3.5,
+            -1.0
+          ],
+          [
+            2.0,
+            3.5,
+            4.5
+          ],
+          [
+            2.0,
+            1.0,
+            1.5
+          ],
+          [
+            3.5,
+            -1.5,
+            4.5
+          ],
+          [
+            -4.5,
+            4.5,
+            2.0
+          ],
+          [
+            -2.0,
+            2.5,
+            3.5
+          ],
+          [
+            0.0,
+            -4.5,
+            4.5
+          ],
+          [
+            -1.5,
+            4.5,
+            0.5
+          ],
+          [
+            3.5,
+            1.5,
+            -4.0
+          ],
+          [
+            1.5,
+            -1.0,
+            3.5
+          ]
+        ],
+        "labels": [
+          4,
+          4,
+          3,
+          1,
+          3,
+          1,
+          3,
+          4,
+          2,
+          2,
+          4
+        ],
+        "toClassify": [
+          -2.5,
+          -5.0,
+          5.0
+        ],
+        "k": 8
+      },
+      "expected": 4,
+      "actual": {
+        "prediction_1": 4,
+        "prediction_2": 4,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_108",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -2.5,
+            2.0,
+            -4.0
+          ],
+          [
+            3.5,
+            -1.5,
+            -5.0
+          ],
+          [
+            -2.5,
+            -4.5,
+            -4.5
+          ],
+          [
+            -0.5,
+            1.5,
+            1.5
+          ],
+          [
+            -4.5,
+            -0.5,
+            -0.5
+          ],
+          [
+            1.5,
+            -1.5,
+            1.5
+          ]
+        ],
+        "labels": [
+          1,
+          4,
+          2,
+          2,
+          1,
+          3
+        ],
+        "toClassify": [
+          -4.5,
+          -2.5,
+          -2.5
+        ],
+        "k": 5
+      },
+      "expected": 1,
+      "actual": {
+        "prediction_1": 1,
+        "prediction_2": 1,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_109",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            4.0,
+            -2.5,
+            -4.0,
+            4.5
+          ],
+          [
+            3.0,
+            2.0,
+            -2.5,
+            1.0
+          ],
+          [
+            1.0,
+            1.0,
+            -5.0,
+            0.5
+          ],
+          [
+            3.5,
+            3.5,
+            4.0,
+            -3.5
+          ],
+          [
+            -2.0,
+            -3.0,
+            4.5,
+            1.0
+          ]
+        ],
+        "labels": [
+          4,
+          2,
+          1,
+          4,
+          3
+        ],
+        "toClassify": [
+          2.5,
+          -1.5,
+          4.0,
+          -0.5
+        ],
+        "k": 2
+      },
+      "expected": 3,
+      "actual": {
+        "prediction_1": 3,
+        "prediction_2": 3,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_110",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            0.0
+          ],
+          [
+            -3.0
+          ],
+          [
+            -4.0
+          ],
+          [
+            4.0
+          ],
+          [
+            -3.0
+          ],
+          [
+            -4.0
+          ],
+          [
+            -1.0
+          ],
+          [
+            1.5
+          ]
+        ],
+        "labels": [
+          1,
+          4,
+          1,
+          2,
+          4,
+          3,
+          2,
+          3
+        ],
+        "toClassify": [
+          1.5
+        ],
+        "k": 7
+      },
+      "expected": 2,
+      "actual": {
+        "prediction_1": 2,
+        "prediction_2": 2,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_111",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            3.0,
+            2.0,
+            -3.0,
+            1.0
+          ]
+        ],
+        "labels": [
+          4
+        ],
+        "toClassify": [
+          2.0,
+          -2.5,
+          0.0,
+          -0.5
+        ],
+        "k": 1
+      },
+      "expected": 4,
+      "actual": {
+        "prediction_1": 4,
+        "prediction_2": 4,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_112",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -0.5
+          ],
+          [
+            4.5
+          ],
+          [
+            -1.5
+          ]
+        ],
+        "labels": [
+          3,
+          4,
+          3
+        ],
+        "toClassify": [
+          0.0
+        ],
+        "k": 1
+      },
+      "expected": 3,
+      "actual": {
+        "prediction_1": 3,
+        "prediction_2": 3,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_113",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -1.0,
+            -3.5,
+            -1.0,
+            -4.0
+          ],
+          [
+            3.0,
+            0.0,
+            3.0,
+            1.0
+          ],
+          [
+            -0.5,
+            4.5,
+            -2.5,
+            1.5
+          ],
+          [
+            -1.5,
+            -4.0,
+            -2.0,
+            4.5
+          ],
+          [
+            -5.0,
+            0.5,
+            -2.0,
+            5.0
+          ],
+          [
+            3.0,
+            5.0,
+            -2.5,
+            1.5
+          ],
+          [
+            5.0,
+            -3.0,
+            -1.0,
+            2.0
+          ],
+          [
+            2.0,
+            -1.5,
+            -1.0,
+            -3.5
+          ],
+          [
+            4.5,
+            -5.0,
+            -4.5,
+            4.5
+          ],
+          [
+            -0.5,
+            -2.5,
+            -4.5,
+            3.0
+          ],
+          [
+            1.0,
+            -3.5,
+            -2.0,
+            0.5
+          ]
+        ],
+        "labels": [
+          2,
+          4,
+          4,
+          1,
+          1,
+          1,
+          2,
+          1,
+          3,
+          4,
+          3
+        ],
+        "toClassify": [
+          -0.5,
+          -2.0,
+          1.0,
+          5.0
+        ],
+        "k": 9
+      },
+      "expected": 4,
+      "actual": {
+        "prediction_1": 4,
+        "prediction_2": 4,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_114",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            5.0,
+            4.0,
+            2.5
+          ],
+          [
+            0.5,
+            -3.5,
+            -5.0
+          ]
+        ],
+        "labels": [
+          4,
+          4
+        ],
+        "toClassify": [
+          -3.0,
+          -5.0,
+          -0.5
+        ],
+        "k": 1
+      },
+      "expected": 4,
+      "actual": {
+        "prediction_1": 4,
+        "prediction_2": 4,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_115",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            1.0,
+            -5.0,
+            2.0,
+            -2.0
+          ],
+          [
+            -5.0,
+            -4.5,
+            3.5,
+            4.5
+          ],
+          [
+            -2.0,
+            -5.0,
+            -3.5,
+            -2.0
+          ],
+          [
+            3.0,
+            1.0,
+            4.0,
+            3.5
+          ]
+        ],
+        "labels": [
+          4,
+          1,
+          2,
+          1
+        ],
+        "toClassify": [
+          -5.0,
+          2.0,
+          -4.0,
+          1.0
+        ],
+        "k": 3
+      },
+      "expected": 2,
+      "actual": {
+        "prediction_1": 2,
+        "prediction_2": 2,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_116",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -3.0,
+            3.5,
+            0.5,
+            1.5
+          ],
+          [
+            1.0,
+            3.0,
+            3.5,
+            -1.5
+          ],
+          [
+            4.5,
+            -2.0,
+            0.5,
+            3.5
+          ],
+          [
+            -1.5,
+            1.0,
+            -4.0,
+            4.0
+          ],
+          [
+            2.5,
+            -5.0,
+            -1.0,
+            1.5
+          ],
+          [
+            -3.5,
+            -3.0,
+            -3.5,
+            2.0
+          ],
+          [
+            2.5,
+            2.0,
+            0.5,
+            -3.5
+          ],
+          [
+            5.0,
+            1.5,
+            0.5,
+            -0.5
+          ],
+          [
+            3.5,
+            0.0,
+            0.0,
+            4.5
+          ],
+          [
+            -4.5,
+            -1.5,
+            2.0,
+            -3.5
+          ],
+          [
+            3.5,
+            -2.0,
+            -0.5,
+            -2.5
+          ]
+        ],
+        "labels": [
+          2,
+          1,
+          1,
+          1,
+          4,
+          4,
+          4,
+          4,
+          4,
+          1,
+          2
+        ],
+        "toClassify": [
+          0.5,
+          1.5,
+          4.5,
+          0.5
+        ],
+        "k": 4
+      },
+      "expected": 4,
+      "actual": {
+        "prediction_1": 4,
+        "prediction_2": 4,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_117",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -4.5,
+            4.5
+          ],
+          [
+            5.0,
+            2.5
+          ],
+          [
+            4.0,
+            1.0
+          ]
+        ],
+        "labels": [
+          2,
+          1,
+          1
+        ],
+        "toClassify": [
+          1.5,
+          1.5
+        ],
+        "k": 1
+      },
+      "expected": 1,
+      "actual": {
+        "prediction_1": 1,
+        "prediction_2": 1,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_118",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            1.0,
+            1.5,
+            -2.5,
+            4.5
+          ]
+        ],
+        "labels": [
+          3
+        ],
+        "toClassify": [
+          3.0,
+          -0.5,
+          4.0,
+          -0.5
+        ],
+        "k": 1
+      },
+      "expected": 3,
+      "actual": {
+        "prediction_1": 3,
+        "prediction_2": 3,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pbt_case_119",
+      "kind": "property_based",
+      "inputs": {
+        "dataSet": [
+          [
+            -2.0,
+            0.0,
+            -0.5,
+            -5.0
+          ],
+          [
+            -3.0,
+            3.5,
+            3.5,
+            4.5
+          ],
+          [
+            -2.0,
+            3.5,
+            0.5,
+            1.0
+          ],
+          [
+            -2.0,
+            -2.5,
+            -4.0,
+            -0.5
+          ],
+          [
+            -1.5,
+            0.0,
+            -2.5,
+            3.0
+          ],
+          [
+            2.5,
+            2.0,
+            -4.0,
+            4.5
+          ],
+          [
+            2.0,
+            -2.0,
+            -3.5,
+            2.5
+          ]
+        ],
+        "labels": [
+          2,
+          2,
+          4,
+          1,
+          2,
+          1,
+          4
+        ],
+        "toClassify": [
+          -2.0,
+          0.0,
+          3.0,
+          -3.0
+        ],
+        "k": 6
+      },
+      "expected": 2,
+      "actual": {
+        "prediction_1": 2,
+        "prediction_2": 2,
+        "type": "number",
+        "threw": false,
+        "error": null
+      },
+      "checks": {
+        "type_ok": true,
+        "prediction_ok": true,
+        "deterministic_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    }
+  ]
+}
