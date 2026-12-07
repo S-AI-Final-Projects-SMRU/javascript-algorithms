@@ -1,7 +1,8 @@
 # R51-T004 Verification Summary (`kNN`)
 
-- **Target**: `src/algorithms/ml/knn/kNN.js` (`kNN` at line `13`)
-- **Branch**: `R51-T004` (at `85293e3`)
+- **Target**: `src/algorithms/ml/knn/kNN.js` (`kNN` at line `16`)
+- **Branch**: `R51-T004`
+- **Tested Revision**: `80cb005` (`working_tree_dirty: true`, base `HEAD` with uncommitted `R51-T004` reviewer fixes)
 - **Overall Status**: **PASS**
 
 ## Tool Versions
@@ -11,26 +12,36 @@
 - `npm`: `11.19.1`
 - `jest`: `30.1.3`
 - `eslint`: `v8.57.1`
-- `git_head`: `85293e3`
+- `git_head`: `80cb005`
+- `working_tree_dirty`: `true`
 
 ## Inspected Contract & Source Line References
 
-1. **Public signature & parameters** (`src/algorithms/ml/knn/kNN.js:13-18`):
+1. **Public signature & parameters** (`src/algorithms/ml/knn/kNN.js:16-21`):
    `export default function kNN(dataSet, labels, toClassify, k = 3)`
 2. **Input validation**:
-   - `src/algorithms/ml/knn/kNN.js:19-21`: throws `'Either dataSet or labels or toClassify were not set'` when `dataSet`, `labels`, or `toClassify` is falsy.
-   - `src/algorithms/ml/knn/kNN.js:28` -> `src/algorithms/math/euclidean-distance/euclideanDistance.js:16`: calls `mtrx.validateSameShape([dataSet[i]], [toClassify])`, throwing `'Matrices have different shapes'` when feature dimensions differ.
+   - `src/algorithms/ml/knn/kNN.js:22-24`: throws `'Either dataSet or labels or toClassify were not set'` when `dataSet`, `labels`, or `toClassify` is falsy.
+   - `src/algorithms/ml/knn/kNN.js:31` -> `src/algorithms/math/euclidean-distance/euclideanDistance.js:16` -> `src/algorithms/math/matrix/Matrix.js:61-77` (`validateSameShape`): throws `'Matrices have different shapes'` when `dataSet[i]` and `toClassify` have different feature lengths.
 3. **Distance calculation & rounding** (`src/algorithms/math/euclidean-distance/euclideanDistance.js:18-25`):
    Sums `(aCellValue - bCellValue) ** 2` across all dimensions and returns `Number(Math.sqrt(squaresTotal).toFixed(2))` (rounded to 2 decimal places).
-4. **Sorting & neighbour selection** (`src/algorithms/ml/knn/kNN.js:35-40`):
+4. **Sorting & neighbour selection** (`src/algorithms/ml/knn/kNN.js:38-43`):
    Sorts `distances` ascending (`a.dist < b.dist ? -1 : 1`, returning `0` on equality, preserving original `dataSet` order on equal rounded distances) and takes `.slice(0, k)`.
-5. **Majority-class selection & tie behavior** (`src/algorithms/ml/knn/kNN.js:43-56`):
-   Counts labels in `kNearest` and updates `topClass` strictly when `labelsCounter[kNearest[i].label] > topClassCount` (`kNN.js:52`). On a tie, the first class in `kNearest` to reach the tied maximum count wins.
-6. **Return type & immutability** (`src/algorithms/ml/knn/kNN.js:44,54,59`):
+5. **Majority-class selection & tie behavior** (`src/algorithms/ml/knn/kNN.js:46-59`):
+   Counts labels in `kNearest` and updates `topClass` strictly when `labelsCounter[kNearest[i].label] > topClassCount` (`kNN.js:55`). On a tie, the first class in `kNearest` to reach the tied maximum count wins.
+6. **Return type & immutability** (`src/algorithms/ml/knn/kNN.js:47,57,62`):
    Returns a single `number` (`topClass`). Does not mutate `dataSet`, `labels`, or `toClassify`.
 7. **External dependencies**:
    - `euclideanDistance` imported at `src/algorithms/ml/knn/kNN.js:11` from `src/algorithms/math/euclidean-distance/euclideanDistance.js`.
    - `Matrix` (`* as mtrx`) imported at `src/algorithms/math/euclidean-distance/euclideanDistance.js:5` from `src/algorithms/math/matrix/Matrix.js`.
+
+## Generator Domain Validity
+
+The fixed-seed property-based generator (`seed = 51004`, 120 cases) produces strictly valid inputs:
+- **Non-falsy required arguments** (`kNN.js:22-24`): `dataSet`, `labels`, and `toClassify` are always non-empty arrays.
+- **Non-empty dataset & 1 label per point** (`kNN.js:29-34`): `n` is drawn from `[1, 12]` and `labels.length === dataSet.length === n`.
+- **Matching feature dimensions** (`kNN.js:31`, `euclideanDistance.js:16`, `Matrix.js:61-77`): every point `dataSet[i]` and query `toClassify` has identical dimension `dims` drawn from `[1, 4]`.
+- **Valid numeric inputs** (`euclideanDistance.js:20-25`): all feature coordinates are finite numbers in `[-5.0, 5.0]` (`randInt(-10, 10) / 2`), and labels are integers in `[1, 4]`.
+- **Valid `k` bounds** (`kNN.js:38-43`): `k` is drawn as an integer in `1 <= k <= n`, ensuring `distances.slice(0, k)` selects `k` valid neighbors.
 
 ## Independent Calculations for Literal Fixtures
 
@@ -56,13 +67,13 @@
 | Check | Command | Exit Code | Counts / Output |
 | --- | --- | --- | --- |
 | Clean Install | `npm ci` | `0` | `added 637 packages in 3s` |
-| Focused Python Runner | `python3 work/R51-T004/check.py` | `0` | `Executed: 122, Passed: 122, Failed: 0` (2 literal + 120 seeded PBT) |
-| Native Jest Suite | `npm test -- --runInBand` | `0` | `Test Suites: 178 passed, 178 total`, `Tests: 589 passed, 589 total` |
+| Automated Runner (Focused + Jest + Mutations) | `python3 work/R51-T004/check.py` | `0` | `Focused Checks: 122/122`; `Jest: 589/589 tests (178/178 suites)`; `4/4` mutations detected |
+| Native Jest Suite (via `check.py`) | `npm test -- --runInBand` | `0` | `Test Suites: 178 passed, 178 total`, `Tests: 589 passed, 589 total` |
 | ESLint | `npm run lint` | `0` | `0` errors, `0` warnings |
 
-## Mutation Testing (Temporary Copies in `/tmp`)
+## Mutation Testing (Reproducible Temporary Copies via `check.py`)
 
-All 4 deliberate regressions were tested against temporary copies via `python3 work/R51-T004/check.py --target <tmp_copy> --no-write`, and all temporary copies were deleted afterward:
+`python3 work/R51-T004/check.py` automatically creates temporary broken copies in `/tmp`, runs `python3 work/R51-T004/check.py --target <tmp_copy> --no-jest --no-mutations --no-write` on each, verifies non-zero exit codes, and deletes the temporary files:
 
 | Mutation | Deliberate Change | Exit Code | Result |
 | --- | --- | --- | --- |

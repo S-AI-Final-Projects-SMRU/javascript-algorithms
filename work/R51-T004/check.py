@@ -6,8 +6,10 @@ import copy
 import json
 import math
 import random
+import re
 import subprocess
 import sys
+import tempfile
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
@@ -16,6 +18,33 @@ REPO_ROOT = WORK_DIR.parent.parent
 DEFAULT_TARGET = REPO_ROOT / "src/algorithms/ml/knn/kNN.js"
 RESULTS_PATH = WORK_DIR / "results.json"
 VERSIONS_PATH = WORK_DIR / "versions.txt"
+
+PRECONDITION_REFERENCES = [
+    {
+        "constraint": "Non-falsy dataSet, labels, and toClassify",
+        "source": "src/algorithms/ml/knn/kNN.js:22-24",
+    },
+    {
+        "constraint": "Non-empty dataSet and one label per training point",
+        "source": "src/algorithms/ml/knn/kNN.js:29-34",
+    },
+    {
+        "constraint": "Matching feature dimensions between each dataSet[i] and toClassify",
+        "source": "src/algorithms/ml/knn/kNN.js:31 -> src/algorithms/math/euclidean-distance/euclideanDistance.js:16 -> src/algorithms/math/matrix/Matrix.js:61-77 (validateSameShape)",
+    },
+    {
+        "constraint": "Numeric feature values and 2-decimal rounded Euclidean distance",
+        "source": "src/algorithms/math/euclidean-distance/euclideanDistance.js:20-25",
+    },
+    {
+        "constraint": "Valid integer 1 <= k <= dataSet.length for slice(0, k)",
+        "source": "src/algorithms/ml/knn/kNN.js:38-43",
+    },
+    {
+        "constraint": "Strict '>' majority-vote tie-breaking and scalar number return",
+        "source": "src/algorithms/ml/knn/kNN.js:46-62",
+    },
+]
 
 NODE_RUNNER_SCRIPT = r"""
 const fs = require('fs');
@@ -199,11 +228,124 @@ def get_cmd_version(cmd):
     return proc.stdout.strip() or proc.stderr.strip()
 
 
+def run_jest_suite():
+    """Run the repository Jest test suite in non-watch mode and parse actual counts."""
+    jest_cmd = ["npm", "test", "--", "--runInBand"]
+    print(f"\nRunning repository Jest suite: {' '.join(jest_cmd)}")
+    try:
+        jest_proc = subprocess.run(
+            jest_cmd,
+            cwd=REPO_ROOT,
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+    except subprocess.CalledProcessError as exc:
+        print(f"FAIL: Jest exited with {exc.returncode}", file=sys.stderr)
+        if exc.stdout:
+            print(exc.stdout, file=sys.stderr)
+        if exc.stderr:
+            print(exc.stderr, file=sys.stderr)
+        sys.exit(exc.returncode or 1)
+
+    combined = "\n".join(part for part in (jest_proc.stdout, jest_proc.stderr) if part)
+    suites_match = re.search(
+        r"Test Suites:\s*(?:(\d+)\s+failed,\s*)?(\d+)\s+passed,\s*(\d+)\s+total",
+        combined,
+    )
+    tests_match = re.search(
+        r"Tests:\s*(?:(\d+)\s+failed,\s*)?(\d+)\s+passed,\s*(\d+)\s+total",
+        combined,
+    )
+    if not suites_match or not tests_match:
+        print("FAIL: Could not parse Jest test counts from output", file=sys.stderr)
+        sys.exit(1)
+
+    summary_lines = [
+        line
+        for line in combined.splitlines()
+        if line.startswith(("Test Suites:", "Tests:", "Snapshots:", "Time:", "Ran all test suites"))
+    ]
+    return {
+        "command": " ".join(jest_cmd),
+        "returncode": jest_proc.returncode,
+        "suites_failed": int(suites_match.group(1) or 0),
+        "suites_passed": int(suites_match.group(2)),
+        "suites_total": int(suites_match.group(3)),
+        "tests_failed": int(tests_match.group(1) or 0),
+        "tests_passed": int(tests_match.group(2)),
+        "tests_total": int(tests_match.group(3)),
+        "summary_lines": summary_lines,
+    }
+
+
+def run_mutation_suite():
+    """Run reproducible temporary-copy mutation checks in /tmp and assert non-zero failure."""
+    orig = DEFAULT_TARGET.read_text(encoding="utf-8")
+    mutations = [
+        ("mut1_wrong_class", "return topClass;", "return topClass + 1;"),
+        ("mut2_mutate_dataset", "return topClass;", "dataSet[0][0] += 1;\n  return topClass;"),
+        ("mut3_sort_descending", "return a.dist < b.dist ? -1 : 1;", "return a.dist > b.dist ? -1 : 1;"),
+        ("mut4_wrong_output_type", "return topClass;", "return [topClass];"),
+    ]
+    print("\nRunning reproducible temporary-copy mutation tests:")
+    mutation_results = []
+    for name, target_snippet, replacement in mutations:
+        mutated_src = orig.replace(target_snippet, replacement)
+        if mutated_src == orig:
+            print(f"FAIL: Mutation {name} did not modify source", file=sys.stderr)
+            sys.exit(1)
+
+        with tempfile.NamedTemporaryFile(
+            "w", suffix=".js", prefix=f"{name}_", delete=False, encoding="utf-8"
+        ) as tf:
+            tf.write(mutated_src)
+            tmp_path = Path(tf.name)
+
+        try:
+            cmd = [
+                sys.executable,
+                str(Path(__file__).resolve()),
+                "--target",
+                str(tmp_path),
+                "--no-jest",
+                "--no-mutations",
+                "--no-write",
+            ]
+            proc = subprocess.run(cmd, cwd=REPO_ROOT, capture_output=True, text=True, check=False)
+            summary_line = next(
+                (ln for ln in reversed(proc.stdout.splitlines()) if ln.strip()), ""
+            )
+            detected = proc.returncode != 0
+            print(f"  - {name}: exit={proc.returncode}, detected={detected} | {summary_line}")
+            if not detected:
+                print(f"FAIL: Mutation {name} was not detected!", file=sys.stderr)
+                sys.exit(1)
+            mutation_results.append(
+                {
+                    "name": name,
+                    "command": f"python3 work/R51-T004/check.py --target <tmp:{name}.js> --no-jest --no-mutations --no-write",
+                    "returncode": proc.returncode,
+                    "detected": detected,
+                    "summary": summary_line,
+                }
+            )
+        finally:
+            tmp_path.unlink(missing_ok=True)
+    return mutation_results
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--target", default=str(DEFAULT_TARGET))
     parser.add_argument("--no-write", action="store_true")
+    parser.add_argument("--no-jest", action="store_true")
+    parser.add_argument("--no-mutations", action="store_true")
     args = parser.parse_args()
+
+    print("Precondition Source-Line References:")
+    for ref in PRECONDITION_REFERENCES:
+        print(f"  - {ref['constraint']}: {ref['source']}")
 
     target_path = Path(args.target).resolve()
     cases = build_cases()
@@ -279,7 +421,21 @@ def main():
             }
         )
 
+    print(f"\nFocused Checks: Executed={len(case_results)}, Passed={passed}, Failed={failed}")
+    if failed != 0:
+        sys.exit(1)
+
+    jest_summary = None if args.no_jest else run_jest_suite()
+    mutation_results = None if args.no_mutations else run_mutation_suite()
+
     if not args.no_write:
+        dirty_proc = subprocess.run(
+            ["git", "status", "--porcelain"],
+            cwd=REPO_ROOT,
+            capture_output=True,
+            text=True,
+            check=True,
+        )
         versions = {
             "python3": get_cmd_version(["python3", "--version"]),
             "node": get_cmd_version(["node", "--version"]),
@@ -287,16 +443,22 @@ def main():
             "jest": get_cmd_version(["npx", "jest", "--version"]),
             "eslint": get_cmd_version(["npx", "eslint", "--version"]),
             "git_head": get_cmd_version(["git", "rev-parse", "--short", "HEAD"]),
+            "working_tree_dirty": bool(dirty_proc.stdout.strip()),
         }
         RESULTS_PATH.write_text(
             json.dumps(
                 {
                     "target": str(target_path.relative_to(REPO_ROOT)),
                     "versions": versions,
+                    "precondition_references": PRECONDITION_REFERENCES,
                     "total_cases": len(case_results),
                     "passed_cases": passed,
                     "failed_cases": failed,
-                    "all_passed": failed == 0,
+                    "all_passed": failed == 0
+                    and (jest_summary is None or jest_summary["tests_failed"] == 0)
+                    and (mutation_results is None or all(m["detected"] for m in mutation_results)),
+                    "jest": jest_summary,
+                    "mutations": mutation_results,
                     "cases": case_results,
                 },
                 indent=2,
@@ -309,8 +471,13 @@ def main():
             encoding="utf-8",
         )
 
-    print(f"Executed: {len(case_results)}, Passed: {passed}, Failed: {failed}")
-    sys.exit(0 if failed == 0 else 1)
+    if jest_summary is not None:
+        print(
+            f"Jest Summary: {jest_summary['tests_passed']}/{jest_summary['tests_total']} tests passed "
+            f"({jest_summary['suites_passed']}/{jest_summary['suites_total']} suites, "
+            f"{jest_summary['tests_failed']} failed)."
+        )
+    sys.exit(0)
 
 
 if __name__ == "__main__":

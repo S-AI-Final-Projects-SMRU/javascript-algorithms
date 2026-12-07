@@ -6,12 +6,86 @@
     "npm": "11.19.1",
     "jest": "30.1.3",
     "eslint": "v8.57.1",
-    "git_head": "85293e3"
+    "git_head": "80cb005",
+    "working_tree_dirty": true
   },
+  "precondition_references": [
+    {
+      "constraint": "Non-falsy dataSet, labels, and toClassify",
+      "source": "src/algorithms/ml/knn/kNN.js:22-24"
+    },
+    {
+      "constraint": "Non-empty dataSet and one label per training point",
+      "source": "src/algorithms/ml/knn/kNN.js:29-34"
+    },
+    {
+      "constraint": "Matching feature dimensions between each dataSet[i] and toClassify",
+      "source": "src/algorithms/ml/knn/kNN.js:31 -> src/algorithms/math/euclidean-distance/euclideanDistance.js:16 -> src/algorithms/math/matrix/Matrix.js:61-77 (validateSameShape)"
+    },
+    {
+      "constraint": "Numeric feature values and 2-decimal rounded Euclidean distance",
+      "source": "src/algorithms/math/euclidean-distance/euclideanDistance.js:20-25"
+    },
+    {
+      "constraint": "Valid integer 1 <= k <= dataSet.length for slice(0, k)",
+      "source": "src/algorithms/ml/knn/kNN.js:38-43"
+    },
+    {
+      "constraint": "Strict '>' majority-vote tie-breaking and scalar number return",
+      "source": "src/algorithms/ml/knn/kNN.js:46-62"
+    }
+  ],
   "total_cases": 122,
   "passed_cases": 122,
   "failed_cases": 0,
   "all_passed": true,
+  "jest": {
+    "command": "npm test -- --runInBand",
+    "returncode": 0,
+    "suites_failed": 0,
+    "suites_passed": 178,
+    "suites_total": 178,
+    "tests_failed": 0,
+    "tests_passed": 589,
+    "tests_total": 589,
+    "summary_lines": [
+      "Test Suites: 178 passed, 178 total",
+      "Tests:       589 passed, 589 total",
+      "Snapshots:   0 total",
+      "Time:        2.44 s, estimated 3 s",
+      "Ran all test suites."
+    ]
+  },
+  "mutations": [
+    {
+      "name": "mut1_wrong_class",
+      "command": "python3 work/R51-T004/check.py --target <tmp:mut1_wrong_class.js> --no-jest --no-mutations --no-write",
+      "returncode": 1,
+      "detected": true,
+      "summary": "Focused Checks: Executed=122, Passed=0, Failed=122"
+    },
+    {
+      "name": "mut2_mutate_dataset",
+      "command": "python3 work/R51-T004/check.py --target <tmp:mut2_mutate_dataset.js> --no-jest --no-mutations --no-write",
+      "returncode": 1,
+      "detected": true,
+      "summary": "Focused Checks: Executed=122, Passed=0, Failed=122"
+    },
+    {
+      "name": "mut3_sort_descending",
+      "command": "python3 work/R51-T004/check.py --target <tmp:mut3_sort_descending.js> --no-jest --no-mutations --no-write",
+      "returncode": 1,
+      "detected": true,
+      "summary": "Focused Checks: Executed=122, Passed=57, Failed=65"
+    },
+    {
+      "name": "mut4_wrong_output_type",
+      "command": "python3 work/R51-T004/check.py --target <tmp:mut4_wrong_output_type.js> --no-jest --no-mutations --no-write",
+      "returncode": 1,
+      "detected": true,
+      "summary": "Focused Checks: Executed=122, Passed=0, Failed=122"
+    }
+  ],
   "cases": [
     {
       "id": "fixture_a_smallest_valid",

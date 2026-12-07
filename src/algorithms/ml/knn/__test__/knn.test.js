@@ -70,6 +70,13 @@ describe('kNN', () => {
   });
 
   it('should satisfy literal regression fixtures without mutating inputs', () => {
+    // Precondition source-line references:
+    // - Non-falsy dataSet, labels, toClassify: src/algorithms/ml/knn/kNN.js:22-24
+    // - Matching feature dimensions: src/algorithms/ml/knn/kNN.js:31 ->
+    //   src/algorithms/math/euclidean-distance/euclideanDistance.js:16 ->
+    //   src/algorithms/math/matrix/Matrix.js:61-77 (validateSameShape)
+    // - Valid 1 <= k <= dataSet.length & 1 label/point: src/algorithms/ml/knn/kNN.js:29-43
+    //
     // Fixture A: Smallest valid input.
     const dataSetA = [[0]];
     const labelsA = [7];
@@ -110,6 +117,15 @@ describe('kNN', () => {
   });
 
   it('should satisfy property-based invariants across 120 deterministic seeded cases', () => {
+    // Generator constraints and establishing source lines:
+    // - Non-falsy dataSet, labels, toClassify: src/algorithms/ml/knn/kNN.js:22-24
+    // - Non-empty dataSet & 1 label per point: src/algorithms/ml/knn/kNN.js:29-34
+    // - Matching feature dimensions (validateSameShape): src/algorithms/ml/knn/kNN.js:31 ->
+    //   src/algorithms/math/euclidean-distance/euclideanDistance.js:16 ->
+    //   src/algorithms/math/matrix/Matrix.js:61-77
+    // - Numeric features & 2-decimal rounding: euclideanDistance.js:20-25
+    // - Valid integer 1 <= k <= dataSet.length: src/algorithms/ml/knn/kNN.js:38-43
+    // - Strict '>' majority-vote & scalar return: src/algorithms/ml/knn/kNN.js:46-62
     const createRng = (initialSeed) => {
       let state = initialSeed;
       return () => {
