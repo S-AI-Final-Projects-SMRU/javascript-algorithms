@@ -3,6 +3,10 @@ import Comparator from '../../../utils/comparator/Comparator';
 /**
  * Binary search implementation.
  *
+ * When duplicate values exist, returns the first matching middle index encountered
+ * rather than guaranteeing the first occurrence (for example, searching
+ * `[5, 5, 5, 5]` for `5` returns index `1` with this implementation).
+ *
  * @param {*[]} sortedArray
  * @param {*} seekElement
  * @param {function(a, b)} [comparatorCallback]

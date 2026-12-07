@@ -3,6 +3,7 @@
 
 import copy
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -175,11 +176,69 @@ def main():
             }
         )
 
+    jest_cmd = ["npm", "test", "--", "--runInBand"]
+    print(f"\nRunning repository Jest suite: {' '.join(jest_cmd)}")
+    try:
+        jest_proc = subprocess.run(
+            jest_cmd,
+            cwd=REPO_ROOT,
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+    except subprocess.CalledProcessError as exc:
+        print(f"FAIL: Jest exited with {exc.returncode}", file=sys.stderr)
+        if exc.stdout:
+            print(exc.stdout, file=sys.stderr)
+        if exc.stderr:
+            print(exc.stderr, file=sys.stderr)
+        sys.exit(exc.returncode or 1)
+
+    jest_combined_output = "\n".join(
+        part for part in (jest_proc.stdout, jest_proc.stderr) if part
+    )
+    suites_match = re.search(
+        r"Test Suites:\s*(?:(\d+)\s+failed,\s*)?(\d+)\s+passed,\s*(\d+)\s+total",
+        jest_combined_output,
+    )
+    tests_match = re.search(
+        r"Tests:\s*(?:(\d+)\s+failed,\s*)?(\d+)\s+passed,\s*(\d+)\s+total",
+        jest_combined_output,
+    )
+    if not suites_match or not tests_match:
+        print("FAIL: Could not parse Jest test counts from output", file=sys.stderr)
+        sys.exit(1)
+
+    jest_summary = {
+        "command": " ".join(jest_cmd),
+        "returncode": jest_proc.returncode,
+        "suites_failed": int(suites_match.group(1) or 0),
+        "suites_passed": int(suites_match.group(2)),
+        "suites_total": int(suites_match.group(3)),
+        "tests_failed": int(tests_match.group(1) or 0),
+        "tests_passed": int(tests_match.group(2)),
+        "tests_total": int(tests_match.group(3)),
+        "summary_lines": [
+            line
+            for line in jest_combined_output.splitlines()
+            if line.startswith(("Test Suites:", "Tests:", "Snapshots:", "Time:", "Ran all test suites"))
+        ],
+    }
+
+    dirty_proc = subprocess.run(
+        ["git", "status", "--porcelain"],
+        cwd=REPO_ROOT,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
     versions = {
         "python3": get_cmd_version(["python3", "--version"]),
         "node": get_cmd_version(["node", "--version"]),
         "npm": get_cmd_version(["npm", "--version"]),
+        "jest": get_cmd_version(["npx", "jest", "--version"]),
         "git_head": get_cmd_version(["git", "rev-parse", "--short", "HEAD"]),
+        "working_tree_dirty": bool(dirty_proc.stdout.strip()),
     }
 
     results_doc = {
@@ -189,7 +248,8 @@ def main():
         "total_cases": len(case_results),
         "passed_cases": passed_count,
         "failed_cases": failed_count,
-        "all_passed": failed_count == 0,
+        "all_passed": failed_count == 0 and jest_summary["tests_failed"] == 0,
+        "jest": jest_summary,
         "cases": case_results,
     }
 
@@ -198,10 +258,14 @@ def main():
         f.write("\n")
 
     print(
-        f"\nSummary: {passed_count}/{len(case_results)} passed, "
+        f"\nPython Oracle Summary: {passed_count}/{len(case_results)} passed, "
         f"{failed_count} failed."
     )
-    sys.exit(0 if failed_count == 0 else 1)
+    print(
+        f"Jest Summary: {jest_summary['tests_passed']}/{jest_summary['tests_total']} tests passed "
+        f"({jest_summary['suites_passed']}/{jest_summary['suites_total']} suites)."
+    )
+    sys.exit(0 if failed_count == 0 and jest_summary["tests_failed"] == 0 else 1)
 
 
 if __name__ == "__main__":

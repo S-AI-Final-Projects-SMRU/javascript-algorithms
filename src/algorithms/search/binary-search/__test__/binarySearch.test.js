@@ -31,4 +31,28 @@ describe('binarySearch', () => {
     expect(binarySearch(sortedArrayOfObjects, { key: 2 }, comparator)).toBe(1);
     expect(binarySearch(sortedArrayOfObjects, { key: 3 }, comparator)).toBe(2);
   });
+
+  it('should satisfy R51-T003 regression cases without mutating inputs', () => {
+    const arr2468 = [2, 4, 6, 8];
+    expect(binarySearch(arr2468, 2)).toBe(0);
+    expect(binarySearch(arr2468, 8)).toBe(3);
+    expect(binarySearch(arr2468, 5)).toBe(-1);
+    expect(arr2468).toEqual([2, 4, 6, 8]);
+
+    const singleton = [7];
+    expect(binarySearch(singleton, 7)).toBe(0);
+    expect(singleton).toEqual([7]);
+
+    const empty = [];
+    expect(binarySearch(empty, 7)).toBe(-1);
+    expect(empty).toEqual([]);
+
+    const allFives = [5, 5, 5, 5];
+    expect(binarySearch(allFives, 5)).toBe(1);
+    expect(allFives).toEqual([5, 5, 5, 5]);
+
+    const middleDupes = [1, 2, 2, 2, 3];
+    expect(binarySearch(middleDupes, 2)).toBe(2);
+    expect(middleDupes).toEqual([1, 2, 2, 2, 3]);
+  });
 });

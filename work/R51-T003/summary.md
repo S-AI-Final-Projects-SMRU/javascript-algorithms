@@ -1,7 +1,8 @@
 # R51-T003 Verification Summary (`binarySearch`)
 
 - **Target**: `src/algorithms/search/binary-search/binarySearch.js` (`binarySearch`)
-- **Branch**: `R51-T003` (at `975a1e0`)
+- **Branch**: `R51-T003`
+- **Tested Revision**: `deeb0ff` (base `HEAD` with uncommitted `R51-T003` reviewer fixes in the working tree)
 - **Overall Status**: **PASS**
 
 ## Tool Versions
@@ -9,23 +10,26 @@
 - `python3`: `Python 3.14.7`
 - `node`: `v26.9.0`
 - `npm`: `11.19.1`
-- `git_head`: `975a1e0`
+- `jest`: `30.1.3`
+- `git_head`: `deeb0ff`
+- `working_tree_dirty`: `true`
 
 ## Commands & Actual Results
 
 | Step | Command | Actual Result | Test Count |
 | --- | --- | --- | --- |
-| Dependency Install | `npm ci` | Exit code `0` (`added 637 packages in 3s`) | — |
-| Focused Python Runner | `python3 work/R51-T003/check.py` | Exit code `0` (`24/24 passed, 0 failed`) | `24` |
-| Repository Jest Suite | `npm test -- --runInBand` | Exit code `0` (`178 passed, 178 total` suites) | `587` |
+| Dependency Install | `npm ci` | Exit code `0` (`added 637 packages in 2s`) | — |
+| Focused Python + Jest Runner | `python3 work/R51-T003/check.py` | Exit code `0` (`24/24` Python oracle; `588/588` Jest) | `24` + `588` |
+| Repository Jest Suite | `npm test -- --runInBand` | Exit code `0` (`178 passed, 178 total` suites) | `588` |
+| ESLint | `npm run lint` | Exit code `0` (`0` errors, `0` warnings) | — |
 
 ## Contract & Reference Verification
 
 - **Independent Reference**: `linear_search_reference` in `work/R51-T003/check.py` performs a sequential linear scan without calling `binarySearch` or reproducing binary search.
-- **Return Contract**: Returns a matching index when present (`0`-based) and `-1` when missing. For duplicate values, any valid matching index returned by the linear-search reference is accepted.
-- **Immutability**: Every test case verifies `array_after == array` after `binarySearch` returns.
+- **Return Contract**: Returns a matching index when present (`0`-based) and `-1` when missing. For duplicate values, `binarySearch.js` returns the first matching middle index encountered (e.g., `binarySearch([5, 5, 5, 5], 5) === 1`, `binarySearch([1, 2, 2, 2, 3], 2) === 2`), documented in `src/algorithms/search/binary-search/binarySearch.js` and verified in `src/algorithms/search/binary-search/__test__/binarySearch.test.js`.
+- **Immutability**: Every Python oracle case and native Jest regression case verifies that the input array is not mutated.
 - **Custom Comparator**: Verified `object_key` comparator (`{ key, value }` objects) for both found and missing cases.
-- **Original Implementation**: `src/algorithms/search/binary-search/binarySearch.js` and `src/algorithms/search/binary-search/__test__/binarySearch.test.js` were not modified.
+- **Algorithm Preservation**: The `binarySearch` algorithm and public interface in `src/algorithms/search/binary-search/binarySearch.js` were not modified.
 
 ## Test Cases Summary (`24/24` Passed)
 
