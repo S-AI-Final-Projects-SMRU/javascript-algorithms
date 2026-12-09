@@ -1,0 +1,40 @@
+{
+  "target": "src/data-structures/lru-cache/LRUCache.js",
+  "doc_example": "src/data-structures/lru-cache/README.md",
+  "three_node_fixture": {
+    "capacity": 3,
+    "operations": [
+      { "op": "set", "key": "A", "val": 1 },
+      { "op": "set", "key": "B", "val": 2 },
+      { "op": "set", "key": "C", "val": 3 }
+    ],
+    "expected": {
+      "size_initial": 0,
+      "size_after_A": 1,
+      "size_after_B": 2,
+      "size_final": 3,
+      "forward_keys": ["A", "B", "C"],
+      "backward_keys": ["C", "B", "A"],
+      "values": { "A": 1, "B": 2, "C": 3 }
+    }
+  },
+  "capacity_one_fixture": {
+    "capacity": 1,
+    "operations": [
+      { "op": "set", "key": "A", "val": 1 },
+      { "op": "set", "key": "B", "val": 2 }
+    ],
+    "expected": {
+      "size_after_A": 1,
+      "size_after_B": 1,
+      "get_A_after_B": null,
+      "get_B_after_B": 2
+    }
+  },
+  "expected_doc_stdout": [
+    "A -> B -> C",
+    "C <- B <- A",
+    "3 1 2 3",
+    "1 undefined 2"
+  ]
+}

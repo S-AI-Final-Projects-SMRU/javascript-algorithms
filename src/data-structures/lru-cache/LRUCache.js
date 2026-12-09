@@ -3,6 +3,30 @@
 /**
  * Simple implementation of the Doubly-Linked List Node
  * that is used in LRUCache class below.
+ *
+ * @example
+ * import LRUCache from './LRUCache';
+ *
+ * // Initial state: head <-> tail (size = 0)
+ * const cache = new LRUCache(3);
+ *
+ * // Intermediate state after adding A and B: head <-> A(1) <-> B(2) <-> tail (size = 2)
+ * cache.set('A', 1);
+ * cache.set('B', 2);
+ *
+ * // Final state after appending C (oldTail.next = C, C.prev = oldTail,
+ * // C.next = tail, tail.prev = C): head <-> A(1) <-> B(2) <-> C(3) <-> tail (size = 3)
+ * cache.set('C', 3);
+ *
+ * const forward = [cache.head.next.key, cache.head.next.next.key, cache.head.next.next.next.key];
+ * const backward = [cache.tail.prev.key, cache.tail.prev.prev.key, cache.tail.prev.prev.prev.key];
+ * console.log(forward.join(' -> '));
+ * console.log(backward.join(' <- '));
+ * console.log(cache.size, cache.get('A'), cache.get('B'), cache.get('C'));
+ * // Output:
+ * // A -> B -> C
+ * // C <- B <- A
+ * // 3 1 2 3
  */
 class LinkedListNode {
   /**
