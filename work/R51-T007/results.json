@@ -1,0 +1,151 @@
+{
+  "target": "src/data-structures/lru-cache/LRUCache.js",
+  "doc_example": "src/data-structures/lru-cache/README.md",
+  "versions": {
+    "python3": "Python 3.14.7",
+    "node": "v26.9.0",
+    "npm": "11.19.1",
+    "jest": "30.1.3",
+    "eslint": "v8.57.1",
+    "git_head": "85293e3"
+  },
+  "total_checks": 15,
+  "passed_checks": 15,
+  "failed_checks": 0,
+  "all_passed": true,
+  "jest": {
+    "command": "npm test -- --runInBand",
+    "returncode": 0,
+    "suites_failed": 0,
+    "suites_passed": 178,
+    "suites_total": 178,
+    "tests_failed": 0,
+    "tests_passed": 587,
+    "tests_total": 587,
+    "summary_lines": [
+      "Test Suites: 178 passed, 178 total",
+      "Tests:       587 passed, 587 total",
+      "Snapshots:   0 total",
+      "Time:        2.46 s, estimated 3 s",
+      "Ran all test suites."
+    ]
+  },
+  "checks": [
+    {
+      "name": "initial_size",
+      "passed": true,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "initial_sentinels_empty",
+      "passed": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "sentinel_distinct",
+      "passed": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "size_after_A",
+      "passed": true,
+      "expected": 1,
+      "actual": 1
+    },
+    {
+      "name": "size_after_B",
+      "passed": true,
+      "expected": 2,
+      "actual": 2
+    },
+    {
+      "name": "size_after_C",
+      "passed": true,
+      "expected": 3,
+      "actual": 3
+    },
+    {
+      "name": "distinct_nodes_ABC",
+      "passed": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "exact_node_values",
+      "passed": true,
+      "expected": {
+        "A": 1,
+        "B": 2,
+        "C": 3
+      },
+      "actual": {
+        "A": 1,
+        "B": 2,
+        "C": 3
+      }
+    },
+    {
+      "name": "forward_next_links_strict_ref",
+      "passed": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "backward_prev_links_strict_ref",
+      "passed": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "sentinel_key_undefined",
+      "passed": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "capacity_1_after_A",
+      "passed": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "capacity_1_after_B_evicts_A",
+      "passed": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "doc_example_exact_stdout",
+      "passed": true,
+      "expected": [
+        "A -> B -> C",
+        "C <- B <- A",
+        "3 1 2 3",
+        "1 undefined 2"
+      ],
+      "actual": [
+        "A -> B -> C",
+        "C <- B <- A",
+        "3 1 2 3",
+        "1 undefined 2"
+      ]
+    },
+    {
+      "name": "jsdoc_example_exact_stdout",
+      "passed": true,
+      "expected": [
+        "A -> B -> C",
+        "C <- B <- A",
+        "3 1 2 3"
+      ],
+      "actual": [
+        "A -> B -> C",
+        "C <- B <- A",
+        "3 1 2 3"
+      ]
+    }
+  ]
+}

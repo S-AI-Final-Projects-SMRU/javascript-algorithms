@@ -23,6 +23,45 @@ The functions `get()` and `set()` must each run in `O(1)` average time complexit
 
 See the `LRUCache` implementation example in [LRUCache.js](./LRUCache.js). The solution uses a `HashMap` for fast `O(1)` (in average) cache items access, and a `DoublyLinkedList` for fast `O(1)` (in average) cache items promotions and eviction (to keep the maximum allowed cache capacity).
 
+#### Worked Example (3-Node Doubly Linked List & Capacity-1 Boundary)
+
+```javascript
+import LRUCache from './LRUCache';
+
+// 1. Initial state: empty list with head and tail sentinels (size = 0, head.next = null, tail.prev = null)
+const cache = new LRUCache(3);
+
+// 2. Intermediate state after appending A and B: head <-> A(1) <-> B(2) <-> tail (size = 2)
+cache.set('A', 1);
+cache.set('B', 2);
+
+// 3. Appending C updates the tail pointers (LRUCache.js:100-104):
+//    oldTail = tail.prev (B); oldTail.next = C; C.prev = oldTail; C.next = tail; tail.prev = C
+//    Final state: head <-> A(1) <-> B(2) <-> C(3) <-> tail (size = 3)
+cache.set('C', 3);
+
+const forward = [cache.head.next.key, cache.head.next.next.key, cache.head.next.next.next.key];
+const backward = [cache.tail.prev.key, cache.tail.prev.prev.key, cache.tail.prev.prev.prev.key];
+console.log(forward.join(' -> '));
+console.log(backward.join(' <- '));
+console.log(cache.size, cache.get('A'), cache.get('B'), cache.get('C'));
+
+// 4. Smallest supported list (capacity 1): head <-> A(1) <-> tail, then B(2) evicts A(1)
+const single = new LRUCache(1);
+single.set('A', 1);
+single.set('B', 2);
+console.log(single.size, single.get('A'), single.get('B'));
+```
+
+Expected output:
+
+```text
+A -> B -> C
+C <- B <- A
+3 1 2 3
+1 undefined 2
+```
+
 ![Linked List](./images/lru-cache.jpg)
 
 _Made with [okso.app](https://okso.app)_
