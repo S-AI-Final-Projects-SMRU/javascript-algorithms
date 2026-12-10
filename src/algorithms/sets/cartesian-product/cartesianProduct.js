@@ -1,4 +1,16 @@
 /**
+ * Appends all `[elementA, elementB]` pairs for a single element of `setA`.
+ * @param {*[]} product
+ * @param {*} elementA
+ * @param {*[]} setB
+ */
+function extendCartesianProduct(product, elementA, setB) {
+  for (let indexB = 0; indexB < setB.length; indexB += 1) {
+    product.push([elementA, setB[indexB]]);
+  }
+}
+
+/**
  * Generates Cartesian Product of two sets.
  * @param {*[]} setA
  * @param {*[]} setB
@@ -14,12 +26,9 @@ export default function cartesianProduct(setA, setB) {
   // Init product set.
   const product = [];
 
-  // Now, let's go through all elements of a first and second set and form all possible pairs.
+  // Go through all elements of setA and extend the product with pairs from setB.
   for (let indexA = 0; indexA < setA.length; indexA += 1) {
-    for (let indexB = 0; indexB < setB.length; indexB += 1) {
-      // Add current product pair to the product set.
-      product.push([setA[indexA], setB[indexB]]);
-    }
+    extendCartesianProduct(product, setA[indexA], setB);
   }
 
   // Return cartesian product set.

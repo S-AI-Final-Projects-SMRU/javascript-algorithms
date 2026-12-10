@@ -1,0 +1,70 @@
+{
+  "target": "src/algorithms/sets/cartesian-product/cartesianProduct.js",
+  "function": "cartesianProduct",
+  "preconditions": [
+    {
+      "rule": "Returns null if setA or setB is falsy or empty (!setA || !setB || !setA.length || !setB.length)",
+      "source": "src/algorithms/sets/cartesian-product/cartesianProduct.js:10-12"
+    },
+    {
+      "rule": "Iterates setA[0..setA.length-1] outer and setB[0..setB.length-1] inner, pushing [setA[indexA], setB[indexB]] without mutating inputs",
+      "source": "src/algorithms/sets/cartesian-product/cartesianProduct.js:15-26"
+    }
+  ],
+  "cases": [
+    {
+      "id": "test1_smallest_valid",
+      "category": "Test 1: Smallest valid input",
+      "setA": [1],
+      "setB": [2],
+      "expected": [[1, 2]]
+    },
+    {
+      "id": "test2_ordinary_input",
+      "category": "Test 2: Ordinary input",
+      "setA": [1, 2],
+      "setB": [3, 4],
+      "expected": [
+        [1, 3],
+        [1, 4],
+        [2, 3],
+        [2, 4]
+      ]
+    },
+    {
+      "id": "boundary_empty_setA",
+      "category": "Precondition boundary (empty setA)",
+      "setA": [],
+      "setB": [1],
+      "expected": null
+    },
+    {
+      "id": "boundary_empty_setB",
+      "category": "Precondition boundary (empty setB)",
+      "setA": [1],
+      "setB": [],
+      "expected": null
+    },
+    {
+      "id": "boundary_null_setB",
+      "category": "Precondition boundary (null setB)",
+      "setA": [1],
+      "setB": null,
+      "expected": null
+    },
+    {
+      "id": "ordinary_asymmetric_mixed",
+      "category": "Ordinary asymmetric mixed-type sets",
+      "setA": [1, 2, 3],
+      "setB": ["a", "b"],
+      "expected": [
+        [1, "a"],
+        [1, "b"],
+        [2, "a"],
+        [2, "b"],
+        [3, "a"],
+        [3, "b"]
+      ]
+    }
+  ]
+}
