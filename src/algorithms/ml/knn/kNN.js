@@ -10,6 +10,9 @@
 
 import euclideanDistance from '../../math/euclidean-distance/euclideanDistance';
 
+// Invariant: returns one predicted class label (topClass) from the k nearest
+// training points using 2-decimal rounded euclideanDistance and strict '>'
+// majority-vote tie-breaking, while preserving caller-provided input arrays.
 export default function kNN(
   dataSet,
   labels,

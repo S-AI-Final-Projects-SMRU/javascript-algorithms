@@ -1,0 +1,7 @@
+python3: Python 3.14.7
+node: v26.9.0
+npm: 11.19.1
+jest: 30.1.3
+eslint: v8.57.1
+git_head: 80cb005
+working_tree_dirty: True
