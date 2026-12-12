@@ -1,0 +1,271 @@
+{
+  "target": "src/algorithms/search/interpolation-search/interpolationSearch.js",
+  "function": "interpolationSearch",
+  "versions": {
+    "python3": "Python 3.14.7",
+    "node": "v26.9.0",
+    "npm": "11.19.1",
+    "jest": "30.1.3",
+    "eslint": "v8.57.1",
+    "git_head": "85293e3"
+  },
+  "total_cases": 9,
+  "passed_cases": 9,
+  "failed_cases": 0,
+  "all_passed": true,
+  "jest": {
+    "command": "npm test -- --runInBand",
+    "returncode": 0,
+    "suites_failed": 0,
+    "suites_passed": 178,
+    "suites_total": 178,
+    "tests_failed": 0,
+    "tests_passed": 587,
+    "tests_total": 587
+  },
+  "cases": [
+    {
+      "id": "req_2468_first_2",
+      "category": "required fixture (first element)",
+      "inputs": {
+        "array": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "seek": 2
+      },
+      "expected": 0,
+      "actual": {
+        "call_1": 0,
+        "intervening": 3,
+        "call_2": 0
+      },
+      "checks": {
+        "call1_ok": true,
+        "call2_ok": true,
+        "repeatable_ok": true,
+        "intervening_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "req_2468_last_8",
+      "category": "required fixture (last element)",
+      "inputs": {
+        "array": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "seek": 8
+      },
+      "expected": 3,
+      "actual": {
+        "call_1": 3,
+        "intervening": 3,
+        "call_2": 3
+      },
+      "checks": {
+        "call1_ok": true,
+        "call2_ok": true,
+        "repeatable_ok": true,
+        "intervening_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "req_2468_missing_5",
+      "category": "required fixture (missing element)",
+      "inputs": {
+        "array": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "seek": 5
+      },
+      "expected": -1,
+      "actual": {
+        "call_1": -1,
+        "intervening": 3,
+        "call_2": -1
+      },
+      "checks": {
+        "call1_ok": true,
+        "call2_ok": true,
+        "repeatable_ok": true,
+        "intervening_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "singleton_found",
+      "category": "singleton array (found)",
+      "inputs": {
+        "array": [
+          7
+        ],
+        "seek": 7
+      },
+      "expected": 0,
+      "actual": {
+        "call_1": 0,
+        "intervening": 3,
+        "call_2": 0
+      },
+      "checks": {
+        "call1_ok": true,
+        "call2_ok": true,
+        "repeatable_ok": true,
+        "intervening_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "singleton_missing",
+      "category": "singleton array (missing)",
+      "inputs": {
+        "array": [
+          7
+        ],
+        "seek": 3
+      },
+      "expected": -1,
+      "actual": {
+        "call_1": -1,
+        "intervening": 3,
+        "call_2": -1
+      },
+      "checks": {
+        "call1_ok": true,
+        "call2_ok": true,
+        "repeatable_ok": true,
+        "intervening_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "empty_array",
+      "category": "empty array",
+      "inputs": {
+        "array": [],
+        "seek": 7
+      },
+      "expected": -1,
+      "actual": {
+        "call_1": -1,
+        "intervening": 3,
+        "call_2": -1
+      },
+      "checks": {
+        "call1_ok": true,
+        "call2_ok": true,
+        "repeatable_ok": true,
+        "intervening_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "duplicates_all_equal",
+      "category": "duplicates (rangeDelta == 0 returns leftIndex 0)",
+      "inputs": {
+        "array": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "seek": 5
+      },
+      "expected": 0,
+      "actual": {
+        "call_1": 0,
+        "intervening": 3,
+        "call_2": 0
+      },
+      "checks": {
+        "call1_ok": true,
+        "call2_ok": true,
+        "repeatable_ok": true,
+        "intervening_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "duplicates_middle_run",
+      "category": "duplicates (interpolated middleIndex)",
+      "inputs": {
+        "array": [
+          1,
+          2,
+          2,
+          2,
+          3
+        ],
+        "seek": 2
+      },
+      "expected": 2,
+      "actual": {
+        "call_1": 2,
+        "intervening": 3,
+        "call_2": 2
+      },
+      "checks": {
+        "call1_ok": true,
+        "call2_ok": true,
+        "repeatable_ok": true,
+        "intervening_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "duplicates_non_uniform",
+      "category": "duplicates (non-uniform array)",
+      "inputs": {
+        "array": [
+          1,
+          6,
+          7,
+          8,
+          12,
+          13,
+          14,
+          19,
+          21,
+          23,
+          24,
+          24,
+          24,
+          300
+        ],
+        "seek": 24
+      },
+      "expected": 10,
+      "actual": {
+        "call_1": 10,
+        "intervening": 3,
+        "call_2": 10
+      },
+      "checks": {
+        "call1_ok": true,
+        "call2_ok": true,
+        "repeatable_ok": true,
+        "intervening_ok": true,
+        "immutable_ok": true
+      },
+      "passed": true
+    }
+  ]
+}
