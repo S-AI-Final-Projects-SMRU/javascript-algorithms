@@ -1,0 +1,74 @@
+{
+  "target": "src/algorithms/search/interpolation-search/interpolationSearch.js",
+  "function": "interpolationSearch",
+  "intervening_search": {
+    "array": [10, 20, 30, 40, 50],
+    "seek": 40,
+    "expected": 3
+  },
+  "cases": [
+    {
+      "id": "req_2468_first_2",
+      "category": "required fixture (first element)",
+      "array": [2, 4, 6, 8],
+      "seek": 2,
+      "expected": 0
+    },
+    {
+      "id": "req_2468_last_8",
+      "category": "required fixture (last element)",
+      "array": [2, 4, 6, 8],
+      "seek": 8,
+      "expected": 3
+    },
+    {
+      "id": "req_2468_missing_5",
+      "category": "required fixture (missing element)",
+      "array": [2, 4, 6, 8],
+      "seek": 5,
+      "expected": -1
+    },
+    {
+      "id": "singleton_found",
+      "category": "singleton array (found)",
+      "array": [7],
+      "seek": 7,
+      "expected": 0
+    },
+    {
+      "id": "singleton_missing",
+      "category": "singleton array (missing)",
+      "array": [7],
+      "seek": 3,
+      "expected": -1
+    },
+    {
+      "id": "empty_array",
+      "category": "empty array",
+      "array": [],
+      "seek": 7,
+      "expected": -1
+    },
+    {
+      "id": "duplicates_all_equal",
+      "category": "duplicates (rangeDelta == 0 returns leftIndex 0)",
+      "array": [5, 5, 5, 5],
+      "seek": 5,
+      "expected": 0
+    },
+    {
+      "id": "duplicates_middle_run",
+      "category": "duplicates (interpolated middleIndex)",
+      "array": [1, 2, 2, 2, 3],
+      "seek": 2,
+      "expected": 2
+    },
+    {
+      "id": "duplicates_non_uniform",
+      "category": "duplicates (non-uniform array)",
+      "array": [1, 6, 7, 8, 12, 13, 14, 19, 21, 23, 24, 24, 24, 300],
+      "seek": 24,
+      "expected": 10
+    }
+  ]
+}
