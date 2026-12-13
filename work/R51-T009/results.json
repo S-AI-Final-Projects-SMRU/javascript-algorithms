@@ -1,0 +1,206 @@
+{
+  "target": "src/algorithms/string/z-algorithm/zAlgorithm.js",
+  "function": "buildZArray",
+  "install_command": "npm ci",
+  "preconditions": [
+    {
+      "rule": "zArray is allocated with zString.length zeros (zArray[0] === 0; empty string returns [])",
+      "source": "src/algorithms/string/z-algorithm/zAlgorithm.js:8-10,98"
+    },
+    {
+      "rule": "Loop iterates charIndex from 1 to zString.length - 1 using string indexing zString[...] without mutating input",
+      "source": "src/algorithms/string/z-algorithm/zAlgorithm.js:28,44,85"
+    },
+    {
+      "rule": "Outside Z-box (charIndex > zBoxRightIndex) resets Z-box to charIndex and expands right boundary",
+      "source": "src/algorithms/string/z-algorithm/zAlgorithm.js:29-57"
+    },
+    {
+      "rule": "Inside Z-box reuses zArray[zBoxShift] when within boundary, otherwise shifts zBoxLeftIndex and expands right boundary",
+      "source": "src/algorithms/string/z-algorithm/zAlgorithm.js:58-94"
+    },
+    {
+      "rule": "Public zAlgorithm(text, word) concatenates `${word}$${text}` and maps zArray matches to text indices",
+      "source": "src/algorithms/string/z-algorithm/zAlgorithm.js:2,106-132"
+    }
+  ],
+  "versions": {
+    "python3": "Python 3.14.7",
+    "node": "v26.9.0",
+    "npm": "11.19.1",
+    "jest": "30.1.3",
+    "eslint": "v8.57.1",
+    "git_head": "85293e3"
+  },
+  "literal_cases": [
+    {
+      "id": "smallest_non_empty",
+      "category": "Smallest non-empty input",
+      "input": "a",
+      "expected": [
+        0
+      ],
+      "independent_reference": [
+        0
+      ],
+      "actual": [
+        0
+      ],
+      "input_unchanged": true,
+      "passed": true
+    },
+    {
+      "id": "empty_boundary",
+      "category": "Empty input boundary",
+      "input": "",
+      "expected": [],
+      "independent_reference": [],
+      "actual": [],
+      "input_unchanged": true,
+      "passed": true
+    },
+    {
+      "id": "ordinary_aabcaabxaaaz",
+      "category": "Ordinary input",
+      "input": "aabcaabxaaaz",
+      "expected": [
+        0,
+        1,
+        0,
+        0,
+        3,
+        1,
+        0,
+        0,
+        2,
+        2,
+        1,
+        0
+      ],
+      "independent_reference": [
+        0,
+        1,
+        0,
+        0,
+        3,
+        1,
+        0,
+        0,
+        2,
+        2,
+        1,
+        0
+      ],
+      "actual": [
+        0,
+        1,
+        0,
+        0,
+        3,
+        1,
+        0,
+        0,
+        2,
+        2,
+        1,
+        0
+      ],
+      "input_unchanged": true,
+      "passed": true
+    }
+  ],
+  "public_cases": [
+    {
+      "id": "public_zAlgorithm_aab",
+      "text": "aabcaabxaaaz",
+      "word": "aab",
+      "expected": [
+        0,
+        4
+      ],
+      "actual": [
+        0,
+        4
+      ],
+      "passed": true
+    },
+    {
+      "id": "public_zAlgorithm_single",
+      "text": "a",
+      "word": "a",
+      "expected": [
+        0
+      ],
+      "actual": [
+        0
+      ],
+      "passed": true
+    },
+    {
+      "id": "public_zAlgorithm_empty",
+      "text": "",
+      "word": "a",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    }
+  ],
+  "benchmarks": [
+    {
+      "n": 256,
+      "repetitions": 5,
+      "correctness_passed": true,
+      "times_ms": [
+        0.013542,
+        0.01325,
+        0.014208,
+        0.011625,
+        0.010959
+      ],
+      "median_ms": 0.01325,
+      "min_ms": 0.010959,
+      "max_ms": 0.014208
+    },
+    {
+      "n": 1024,
+      "repetitions": 5,
+      "correctness_passed": true,
+      "times_ms": [
+        0.041125,
+        0.043875,
+        0.01625,
+        0.0155,
+        0.010125
+      ],
+      "median_ms": 0.01625,
+      "min_ms": 0.010125,
+      "max_ms": 0.043875
+    },
+    {
+      "n": 4096,
+      "repetitions": 5,
+      "correctness_passed": true,
+      "times_ms": [
+        0.036459,
+        0.033083,
+        0.031917,
+        0.031333,
+        0.031709
+      ],
+      "median_ms": 0.031917,
+      "min_ms": 0.031333,
+      "max_ms": 0.036459
+    }
+  ],
+  "jest": {
+    "command": "npm test -- --runInBand",
+    "returncode": 0,
+    "suites_failed": 0,
+    "suites_passed": 178,
+    "suites_total": 178,
+    "tests_failed": 0,
+    "tests_passed": 587,
+    "tests_total": 587
+  },
+  "all_passed": true
+}
