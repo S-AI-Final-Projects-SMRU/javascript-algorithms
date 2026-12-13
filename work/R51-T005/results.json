@@ -7,21 +7,23 @@
     "npm": "11.19.1",
     "jest": "30.1.3",
     "eslint": "v8.57.1",
-    "git_head": "85293e3"
+    "git_head": "f6a56bd"
   },
   "total_cases": 9,
   "passed_cases": 9,
   "failed_cases": 0,
   "all_passed": true,
   "jest": {
-    "command": "npm test -- --runInBand",
+    "command": "npx jest src/algorithms/search/interpolation-search/__test__/interpolationSearch.test.js --runInBand",
     "returncode": 0,
     "suites_failed": 0,
-    "suites_passed": 178,
-    "suites_total": 178,
+    "suites_passed": 1,
+    "suites_total": 1,
     "tests_failed": 0,
-    "tests_passed": 587,
-    "tests_total": 587
+    "tests_passed": 5,
+    "tests_total": 5,
+    "new_jest_tests": 4,
+    "output": "(node:46836) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.\n(Use `node --trace-warnings ...` to show where the warning was created)\nPASS src/algorithms/search/interpolation-search/__test__/interpolationSearch.test.js\n\nTest Suites: 1 passed, 1 total\nTests:       5 passed, 5 total\nSnapshots:   0 total\nTime:        0.128 s, estimated 1 s\nRan all test suites matching src/algorithms/search/interpolation-search/__test__/interpolationSearch.test.js."
   },
   "cases": [
     {

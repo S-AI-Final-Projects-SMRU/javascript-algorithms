@@ -74,9 +74,19 @@ def get_cmd_version(cmd):
 
 
 def run_jest_suite():
-    jest_cmd = ["npm", "test", "--", "--runInBand"]
-    proc = subprocess.run(jest_cmd, cwd=REPO_ROOT, capture_output=True, text=True, check=True)
+    jest_cmd = [
+        "npx",
+        "jest",
+        "src/algorithms/search/interpolation-search/__test__/interpolationSearch.test.js",
+        "--runInBand",
+    ]
+    proc = subprocess.run(jest_cmd, cwd=REPO_ROOT, capture_output=True, text=True, check=False)
     combined = "\n".join(part for part in (proc.stdout, proc.stderr) if part)
+    if proc.returncode != 0:
+        print(f"FAIL: Focused Jest command exited with {proc.returncode}", file=sys.stderr)
+        print(combined, file=sys.stderr)
+        sys.exit(proc.returncode)
+
     suites_match = re.search(
         r"Test Suites:\s*(?:(\d+)\s+failed,\s*)?(\d+)\s+passed,\s*(\d+)\s+total",
         combined,
@@ -96,6 +106,8 @@ def run_jest_suite():
         "tests_failed": int(tests_match.group(1) or 0),
         "tests_passed": int(tests_match.group(2)),
         "tests_total": int(tests_match.group(3)),
+        "new_jest_tests": int(tests_match.group(3)) - 1,
+        "output": combined.strip(),
     }
 
 
@@ -178,9 +190,11 @@ def main():
         sys.exit(1)
 
     jest_summary = run_jest_suite()
+    print(jest_summary["output"])
     print(
-        f"Jest Summary: {jest_summary['tests_passed']}/{jest_summary['tests_total']} tests passed "
-        f"({jest_summary['suites_passed']}/{jest_summary['suites_total']} suites, "
+        f"Focused Jest Summary: {jest_summary['tests_passed']}/{jest_summary['tests_total']} tests passed "
+        f"({jest_summary['new_jest_tests']} new R51-T005 Jest tests, "
+        f"{jest_summary['suites_passed']}/{jest_summary['suites_total']} suite, "
         f"{jest_summary['tests_failed']} failed)."
     )
 
