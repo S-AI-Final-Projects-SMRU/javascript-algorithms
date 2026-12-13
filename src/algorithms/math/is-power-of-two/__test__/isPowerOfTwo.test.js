@@ -20,4 +20,19 @@ describe('isPowerOfTwo', () => {
     expect(isPowerOfTwo(1024)).toBe(true);
     expect(isPowerOfTwo(1023)).toBe(false);
   });
+
+  // Precondition source-line references:
+  // - Smallest power of two boundary (if (number < 1) return false): isPowerOfTwo.js:7-9
+  // - Repeated division by 2 until 1: isPowerOfTwo.js:13-24
+  it('should return true for smallest power of two (1 = 2^0)', () => {
+    const input = 1;
+    const expected = true;
+    expect(isPowerOfTwo(input)).toBe(expected);
+  });
+
+  it('should return true for ordinary power of two (8 = 2^3)', () => {
+    const input = 8;
+    const expected = true;
+    expect(isPowerOfTwo(input)).toBe(expected);
+  });
 });
