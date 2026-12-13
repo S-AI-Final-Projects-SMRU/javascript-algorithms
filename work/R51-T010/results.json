@@ -1,0 +1,89 @@
+{
+  "target": "src/algorithms/math/is-power-of-two/isPowerOfTwo.js",
+  "test_file": "src/algorithms/math/is-power-of-two/__test__/isPowerOfTwo.test.js",
+  "install_command": "npm ci",
+  "preconditions": [
+    {
+      "rule": "Public signature isPowerOfTwo(number) returning boolean",
+      "source": "src/algorithms/math/is-power-of-two/isPowerOfTwo.js:2-5"
+    },
+    {
+      "rule": "Smallest power of two boundary: if (number < 1) return false (2^0 = 1 is smallest valid power of two)",
+      "source": "src/algorithms/math/is-power-of-two/isPowerOfTwo.js:6-9"
+    },
+    {
+      "rule": "Repeated division by 2 while dividedNumber !== 1; returns false on non-zero remainder",
+      "source": "src/algorithms/math/is-power-of-two/isPowerOfTwo.js:13-22"
+    },
+    {
+      "rule": "Returns true once dividedNumber reaches 1",
+      "source": "src/algorithms/math/is-power-of-two/isPowerOfTwo.js:24"
+    }
+  ],
+  "versions": {
+    "python3": "Python 3.14.7",
+    "node": "v26.9.0",
+    "npm": "11.19.1",
+    "jest": "30.1.3",
+    "eslint": "v8.57.1"
+  },
+  "focused_jest": {
+    "command": "npx jest src/algorithms/math/is-power-of-two/__test__/isPowerOfTwo.test.js --runInBand",
+    "returncode": 0,
+    "suites_failed": 0,
+    "suites_passed": 1,
+    "suites_total": 1,
+    "tests_failed": 0,
+    "tests_passed": 3,
+    "tests_total": 3
+  },
+  "original_results": [
+    {
+      "name": "should return true for smallest power of two (1 = 2^0)",
+      "input": 1,
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "should return true for ordinary power of two (8 = 2^3)",
+      "input": 8,
+      "expected": true,
+      "actual": true,
+      "passed": true
+    }
+  ],
+  "mutant_results": {
+    "mutation": "if (number < 1) -> if (number <= 1)",
+    "detected": true,
+    "failed_assertion_name": "should return true for smallest power of two (1 = 2^0)",
+    "ordinary_input_8_passed": true,
+    "cases": [
+      {
+        "name": "should return true for smallest power of two (1 = 2^0)",
+        "input": 1,
+        "expected": true,
+        "actual": false,
+        "passed": false
+      },
+      {
+        "name": "should return true for ordinary power of two (8 = 2^3)",
+        "input": 8,
+        "expected": true,
+        "actual": true,
+        "passed": true
+      }
+    ]
+  },
+  "native_jest": {
+    "command": "npm test -- --runInBand",
+    "returncode": 0,
+    "suites_failed": 0,
+    "suites_passed": 178,
+    "suites_total": 178,
+    "tests_failed": 0,
+    "tests_passed": 589,
+    "tests_total": 589
+  },
+  "all_passed": true
+}
