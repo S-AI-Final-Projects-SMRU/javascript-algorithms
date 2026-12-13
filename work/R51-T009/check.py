@@ -40,6 +40,29 @@ mod._compile(transformed.code, targetPath);
 const zAlgorithm = mod.exports.default;
 const buildZArray = mod.exports.__test_buildZArray;
 
+// Separate in-memory instrumented copy to count exact character comparisons in buildZArray
+// outside the timed benchmark interval (leaving production code and timings untouched).
+let __charComparisons = 0;
+const __cmpChar = (a, b) => {
+  __charComparisons += 1;
+  return a === b;
+};
+const countedSource = instrumented.replace(
+  /zString\[zBoxRightIndex - zBoxLeftIndex\] === zString\[zBoxRightIndex\]/g,
+  '__cmpChar(zString[zBoxRightIndex - zBoxLeftIndex], zString[zBoxRightIndex])'
+);
+const countedTransformed = babel.transformSync(countedSource, {
+  filename: targetPath,
+  presets: ['@babel/preset-env'],
+});
+const countedMod = new Module(targetPath + '.counted', module);
+countedMod.filename = targetPath;
+countedMod.paths = Module._nodeModulePaths(path.dirname(targetPath));
+const countedWrapper = `(function(exports, require, module, __filename, __dirname, __cmpChar) {\n${countedTransformed.code}\n})`;
+const countedFn = require('vm').runInThisContext(countedWrapper);
+countedFn(countedMod.exports, require, countedMod, targetPath, path.dirname(targetPath), __cmpChar);
+const countedBuildZArray = countedMod.exports.__test_buildZArray;
+
 const literalResults = payload.literal_fixtures.map((fx) => {
   const inputCopy = String(fx.input);
   const actual = buildZArray(inputCopy);
@@ -69,9 +92,15 @@ const benchmarkResults = payload.benchmark_inputs.map((bm) => {
     timesMs.push(Number(t1 - t0) / 1e6);
   }
 
+  __charComparisons = 0;
+  const countedOutput = countedBuildZArray(s);
+  const charComparisons = __charComparisons;
+
   return {
     n: bm.n,
     times_ms: timesMs,
+    char_comparisons: charComparisons,
+    counted_matches_actual: JSON.stringify(countedOutput) === JSON.stringify(lastOutput),
     actual: lastOutput,
   };
 });
@@ -205,7 +234,7 @@ def main():
     benchmark_summary = []
     for bm in node_out["benchmarkResults"]:
         n = bm["n"]
-        ok = bm["actual"] == expected_benchmark_z[n]
+        ok = (bm["actual"] == expected_benchmark_z[n]) and bm["counted_matches_actual"]
         if ok:
             passed += 1
         else:
@@ -214,15 +243,18 @@ def main():
         med = statistics.median(times)
         mn = min(times)
         mx = max(times)
+        cmp_count = bm["char_comparisons"]
         print(
             f"[{'PASS' if ok else 'FAIL'}] benchmark n={n}: "
-            f"correctness={ok}, reps={repetitions}, median={med:.4f}ms, min={mn:.4f}ms, max={mx:.4f}ms"
+            f"correctness={ok}, reps={repetitions}, char_comparisons={cmp_count}, "
+            f"median={med:.4f}ms, min={mn:.4f}ms, max={mx:.4f}ms"
         )
         benchmark_summary.append(
             {
                 "n": n,
                 "repetitions": repetitions,
                 "correctness_passed": ok,
+                "char_comparisons": cmp_count,
                 "times_ms": [round(t, 6) for t in times],
                 "median_ms": round(med, 6),
                 "min_ms": round(mn, 6),

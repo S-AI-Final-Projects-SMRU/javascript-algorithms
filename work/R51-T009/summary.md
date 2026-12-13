@@ -39,13 +39,14 @@
 
 ## Scaling Benchmark Methodology & Results (`n = 256, 1024, 4096`)
 
-- **Methodology**: Deterministic strings of length `n` over `'abc'` generated with `random.Random(51009)`. Each size is warmed up once, then timed across `5` repetitions using `process.hrtime.bigint()` around `buildZArray(s)` only—excluding Node.js process startup, Babel compilation, input generation, JSON serialization, and file I/O. Correctness is verified outside the timed interval against an independent $O(n^2)$ `naive_z_array(s)` oracle. No arbitrary timing threshold is used for pass/fail.
+- **Methodology**: Deterministic strings of length `n` over `'abc'` generated with `random.Random(51009)`. Each size is warmed up once, then timed across `5` repetitions using `process.hrtime.bigint()` around uninstrumented `buildZArray(s)` only—excluding Node.js process startup, Babel compilation, input generation, JSON serialization, and file I/O. Correctness is verified outside the timed interval against an independent $O(n^2)$ `naive_z_array(s)` oracle. No arbitrary timing threshold is used for pass/fail.
+- **Character-Comparison Counting**: Outside the timed interval, an in-memory instrumented copy of `zAlgorithm.js` wraps each `zString[zBoxRightIndex - zBoxLeftIndex] === zString[zBoxRightIndex]` comparison (`zAlgorithm.js:50, 91`) in a counter helper `__cmpChar`, leaving production code and timed intervals untouched.
 
-| `n` | Reps | Correctness | Repetitions (ms) | Median (ms) | Min (ms) | Max (ms) |
-| --- | --- | --- | --- | --- | --- | --- |
-| `256` | `5` | `True` | `0.016708, 0.018042, 0.011125, 0.009334, 0.010291` | `0.011125` | `0.009334` | `0.018042` |
-| `1024` | `5` | `True` | `0.038667, 0.038875, 0.044834, 0.01275, 0.009792` | `0.038667` | `0.009792` | `0.044834` |
-| `4096` | `5` | `True` | `0.04025, 0.036, 0.0355, 0.034375, 0.034416` | `0.0355` | `0.034375` | `0.04025` |
+| `n` | Reps | Correctness | Char Comparisons | Repetitions (ms) | Median (ms) | Min (ms) | Max (ms) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `256` | `5` | `True` | `330` | `0.013666, 0.01775, 0.012959, 0.00925, 0.009625` | `0.012959` | `0.00925` | `0.01775` |
+| `1024` | `5` | `True` | `1383` | `0.038875, 0.019, 0.017416, 0.012875, 0.022541` | `0.019` | `0.012875` | `0.038875` |
+| `4096` | `5` | `True` | `5641` | `0.038959, 0.035416, 0.043916, 0.033084, 0.03325` | `0.035416` | `0.033084` | `0.043916` |
 
 ## Complexity Analysis
 
@@ -57,4 +58,4 @@
 
 - **Clean Install**: `npm ci` (exit code `0`)
 - **Native Test Command**: `npm test -- --runInBand` (exit code `0`)
-- **Actual Counts**: `Test Suites: 178 passed, 178 total`, `Tests: 587 passed, 587 total`, `0` failed.
+- **Actual Counts**: `Test Suites: 178 passed, 178 total`, `Tests: 588 passed, 588 total`, `0` failed.
