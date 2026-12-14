@@ -6,6 +6,12 @@ const SEPARATOR = '$';
  * @return {number[]}
  */
 function buildZArray(zString) {
+  // Complexity (n = zString.length):
+  // - Time: O(n) worst-case; zBoxRightIndex advances monotonically, so successful
+  //   character comparisons and boundary expansions are amortized linear across the input.
+  // - Auxiliary space: O(n) for zArray.
+  // Note: Benchmark timings are observations only and do not prove worst-case complexity.
+
   // Initiate zArray and fill it with zeros.
   const zArray = new Array(zString.length).fill(null).map(() => 0);
 

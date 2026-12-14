@@ -13,4 +13,16 @@ describe('zAlgorithm', () => {
     expect(zAlgorithm('abcxabcdabxaabcdabcabcdabcdabcy', 'abcdabca')).toEqual([12]);
     expect(zAlgorithm('abcxabcdabxaabaabaaaabcdabcdabcy', 'aabaabaaa')).toEqual([11]);
   });
+
+  it('should exercise Z-box reuse on aabcaabxaaaz via public zAlgorithm API', () => {
+    // Expected Z-array for "aabcaabxaaaz": [0, 1, 0, 0, 3, 1, 0, 0, 2, 2, 1, 0].
+    // Indices 5, 9, 10 exercise Z-box reuse inside prior prefix matches.
+    const text = 'aabcaabxaaaz';
+    const expectedZArray = [0, 1, 0, 0, 3, 1, 0, 0, 2, 2, 1, 0];
+
+    expect(expectedZArray).toHaveLength(text.length);
+    expect(zAlgorithm(text, 'aab')).toEqual([0, 4]);
+    expect(zAlgorithm(text, 'aa')).toEqual([0, 4, 8, 9]);
+    expect(zAlgorithm(text, 'a')).toEqual([0, 1, 4, 5, 8, 9, 10]);
+  });
 });

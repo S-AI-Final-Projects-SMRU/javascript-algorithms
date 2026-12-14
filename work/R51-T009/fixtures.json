@@ -1,0 +1,67 @@
+{
+  "target": "src/algorithms/string/z-algorithm/zAlgorithm.js",
+  "function": "buildZArray",
+  "public_wrapper": "zAlgorithm",
+  "preconditions": [
+    {
+      "rule": "zArray is allocated with zString.length zeros (zArray[0] === 0; empty string returns [])",
+      "source": "src/algorithms/string/z-algorithm/zAlgorithm.js:8-10,98"
+    },
+    {
+      "rule": "Loop iterates charIndex from 1 to zString.length - 1 using string indexing zString[...] without mutating input",
+      "source": "src/algorithms/string/z-algorithm/zAlgorithm.js:28,44,85"
+    },
+    {
+      "rule": "Outside Z-box (charIndex > zBoxRightIndex) resets Z-box to charIndex and expands right boundary",
+      "source": "src/algorithms/string/z-algorithm/zAlgorithm.js:29-57"
+    },
+    {
+      "rule": "Inside Z-box reuses zArray[zBoxShift] when within boundary, otherwise shifts zBoxLeftIndex and expands right boundary",
+      "source": "src/algorithms/string/z-algorithm/zAlgorithm.js:58-94"
+    },
+    {
+      "rule": "Public zAlgorithm(text, word) concatenates `${word}$${text}` and maps zArray matches to text indices",
+      "source": "src/algorithms/string/z-algorithm/zAlgorithm.js:2,106-132"
+    }
+  ],
+  "literal_fixtures": [
+    {
+      "id": "smallest_non_empty",
+      "category": "Smallest non-empty input",
+      "input": "a",
+      "expected": [0]
+    },
+    {
+      "id": "empty_boundary",
+      "category": "Empty input boundary",
+      "input": "",
+      "expected": []
+    },
+    {
+      "id": "ordinary_aabcaabxaaaz",
+      "category": "Ordinary input",
+      "input": "aabcaabxaaaz",
+      "expected": [0, 1, 0, 0, 3, 1, 0, 0, 2, 2, 1, 0]
+    }
+  ],
+  "public_wrapper_checks": [
+    {
+      "id": "public_zAlgorithm_aab",
+      "text": "aabcaabxaaaz",
+      "word": "aab",
+      "expected": [0, 4]
+    },
+    {
+      "id": "public_zAlgorithm_single",
+      "text": "a",
+      "word": "a",
+      "expected": [0]
+    },
+    {
+      "id": "public_zAlgorithm_empty",
+      "text": "",
+      "word": "a",
+      "expected": []
+    }
+  ]
+}
